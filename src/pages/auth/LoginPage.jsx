@@ -27,9 +27,9 @@ function LoginPage() {
         </p>
 
         <ul>
-          <li>Save the recipes you come back to</li>
-          <li>Shop ingredients without the guesswork</li>
-          <li>Make every meal a small occasion</li>
+            <li>Save the recipes you come back to</li>
+            <li>Discover new dishes by cuisine or mood</li>
+            <li>Make every meal a small occasion</li>
         </ul>
 
         <blockquote>
