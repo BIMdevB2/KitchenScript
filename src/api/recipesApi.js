@@ -1,21 +1,21 @@
-const BASE_URL = 'https://www.themealdb.com/api/json/v1/'
+const BASE_URL = 'https://www.themealdb.com/api/json/v1/1'
 
-export async function getRecipeById(id) {
-    
-    const response = await fetch(`${BASE_URL}/lookup.php?i=${id}`)
+async function fetchMeals(url) {
+    const response = await fetch(`${url}`)
 
     if (!response.ok) {
         throw new Error("Recipe unavailable")
     }
 
-    const data = await response.json()
-    const meal = data.meal?.[0]
+    return response.json()
+}
 
-    if (!meal) {
-        return null
-    }
+export async function getRecipeById(id) {
 
-    return normalizeMeal(meal)
+    const data = await fetchMeals(`${BASE_URL}/lookup.php?i=${id}`)
+    const meal = data.meals?.[0]
+
+    return meal ? normalizeMeal(meal) : null
 }
 
 function normalizeMeal(meal) {
@@ -24,7 +24,7 @@ function normalizeMeal(meal) {
 
     for (let index = 1; index<=20; index++) {
         const name = meal[`strIngredient${index}`]
-        const quantity = meal[`strIngredient${index}`]
+        const quantity = meal[`strMeasure${index}`]
 
         if (name && name.trim() !== "") {
             ingredients.push({
@@ -40,6 +40,7 @@ function normalizeMeal(meal) {
         image: meal.strMealThumb,
         category: meal.strCategory,
         area: meal.strArea,
-        instructions: meal.strInstructions
+        instructions: meal.strInstructions,
+        ingredients: ingredients
     }
 }
