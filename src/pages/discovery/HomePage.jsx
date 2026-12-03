@@ -1,4 +1,5 @@
-import HeroSection from '../../components/discovery/HeroSection';
+import HeroSection from '../../components/discovery/HeroSection.jsx';
+import FilterBar from '../../components/discovery/FilterBar.jsx';
 
 function HomePage() {
     return (
@@ -9,7 +10,7 @@ function HomePage() {
 
                 <HeroSection />
 
-                <p><strong><i>Filter</i></strong></p>
+                <FilterBar />
 
                 <p>texte</p>
 
@@ -20,4 +21,4 @@ function HomePage() {
     )
 }
 
-export default HomePage
+export default HomePage;
