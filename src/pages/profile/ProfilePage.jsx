@@ -1,8 +1,14 @@
+import ProfileFavoriteRecipes from "../../components/profile/ProfileFavoriteRecipes"
+import ProfileHeader from "../../components/profile/ProfileHeader"
+import ProfileRecipeList from "../../components/profile/ProfileRecipeList"
+
 function ProfilePage() {
     return (
         <section>
             <h1>Profil</h1>
-            <p>Votre profil est en cours de construction.</p>
+            <ProfileHeader />
+            <ProfileFavoriteRecipes />
+            <ProfileRecipeList />
         </section>
     )
 }
