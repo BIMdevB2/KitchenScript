@@ -1,6 +1,7 @@
 // src/components/discovery/DiscoveryMealGrid.jsx
 import { useDiscoveryMeals } from "../../hooks/discovery/useDicoveryMeals";
 import RecipeCard from "./RecipeCard";
+import styles from "./DiscoveryMealGrid.module.css";
 
 function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
   const { meals, loading, error } = useDiscoveryMeals(selectedCategory, limit);
@@ -10,7 +11,7 @@ function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
   }
 
   if (error) {
-    return <p role="alert">Erreur : {error}</p>;
+    return <p>Erreur : {error}</p>;
   }
 
   if (meals.length === 0) {
@@ -18,8 +19,8 @@ function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
   }
 
   return (
-    <section aria-label={selectedCategory ? `Recettes ${selectedCategory}` : "Recettes aléatoires"}>
-      <div className="meals-grid">
+    <section>
+      <div className={styles.grid}>
         {meals.map((meal) => (
           <RecipeCard
             key={meal.id}

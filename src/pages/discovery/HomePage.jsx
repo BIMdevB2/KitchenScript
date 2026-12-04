@@ -3,6 +3,7 @@ import { useState } from "react";
 import HeroSection from "../../components/discovery/HeroSection.jsx";
 import FilterBar from "../../components/discovery/FilterBar.jsx";
 import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx";
+import styles from "./HomePage.module.css"
 
 function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -14,12 +15,21 @@ function HomePage() {
   return (
     <section>
       <div className="container">
-        <HeroSection />
+        <div className={`${styles.HeroSection}`}>
+            <HeroSection />
+        </div>
 
-        <FilterBar
-          selectedCategory={selectedCategory}
-          onSelectCategory={handleSelectCategory}
-        />
+        
+        <div className={`${styles.FilterBar}`}>
+            <div className={`${styles.FilterBarText}`}>
+                <div><p>A little of everything</p></div>
+                <div></div>
+            </div>
+            <FilterBar
+            selectedCategory={selectedCategory}
+            onSelectCategory={handleSelectCategory}
+            />
+        </div>
 
         <p>
           {selectedCategory
