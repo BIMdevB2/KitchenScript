@@ -14,8 +14,8 @@ function ProfilePage() {
     if (!user) return <PageNotFound />
 
     return (
-        <section className="proile-page">
-            <p className="proile-eyebrow">Your little corner of the kitchen</p>
+        <section className="profile-page">
+            <p className="profile-page__eyebrow">Your little corner of the kitchen</p>
             <ProfileHeader 
                 user={user} 
                 favoriteCount={favoriteRecipes.length} 
