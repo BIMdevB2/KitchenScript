@@ -3,10 +3,12 @@ import IngredientList from "../../components/recipes/IngredientList"
 import PreparationSteps from "../../components/recipes/PreparationSteps"
 import { useRecipe } from "../../hooks/recipes/useRecipe"
 import PageNotFound from "../error/PageNotFound"
+import { useParams } from "react-router"
 
 function RecipesDetailPage() {
 
-    const {loading, recipe, errors} = useRecipe(52772)
+    const { recipeId } = useParams()
+    const {loading, recipe, errors} = useRecipe(recipeId)
 
     if (loading) {
         return <p>Loading recipe . . .</p>

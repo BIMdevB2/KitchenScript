@@ -10,6 +10,12 @@ async function fetchMeals(url) {
     return response.json()
 }
 
+export async function searchRecipes(query) {
+    const data = await fetchMeals(`${BASE_URL}/search.php?s=${query}`)
+
+    return (data.meals ?? []).map(normalizeMeal)
+}
+
 export async function getRecipeById(id) {
 
     const data = await fetchMeals(`${BASE_URL}/lookup.php?i=${id}`)
