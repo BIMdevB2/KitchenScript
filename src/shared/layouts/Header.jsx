@@ -1,5 +1,4 @@
 import { Link, NavLink } from 'react-router'
-
 const navigationLinks = [
     { to: '/', label: 'Home', end: true },
     { to: '/search', label: 'Search' },
@@ -34,14 +33,14 @@ function Header() {
 
                 <details className="account-menu">
                     <summary className="account-menu__trigger" aria-label="Account menu for Alex">
-                        <span className="account-menu__avatar" aria-hidden="true">A</span>
-                        <span className="account-menu__name">Alex</span>
+                        <span className="account-menu__avatar" aria-hidden="true">E</span>
+                        <span className="account-menu__name">Ervin</span>
                         <svg className="account-menu__chevron" viewBox="0 0 12 12" aria-hidden="true">
                             <path d="m3 4.5 3 3 3-3" />
                         </svg>
                     </summary>
                     <div className="account-menu__panel">
-                        <Link to="/profile">My profile</Link>
+                        <Link to={`/profile/2`}>My profile</Link>
                     </div>
                 </details>
             </div>
