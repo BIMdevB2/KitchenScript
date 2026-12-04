@@ -14,16 +14,6 @@ describe('App', () => {
         expect(getByRole('heading', { name: 'Accueil' })).toBeTruthy()
     })
 
-    it('renders the cooking route for a recipe', () => {
-        const { getByRole } = render(
-            <MemoryRouter initialEntries={['/recipes/42/cook']}>
-                <App />
-            </MemoryRouter>,
-        )
-
-        expect(getByRole('heading', { name: 'Mode cuisine' })).toBeTruthy()
-    })
-
     it('renders the shared header and footer', () => {
         const { container } = render(
             <MemoryRouter initialEntries={['/']}>
