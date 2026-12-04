@@ -23,7 +23,7 @@ export default function AppRouter() {
             <Route path="/recipes/:recipeId/cook" element={<CookingPage />} />
             <Route path="/categories" element={<CategoriesPage />} />
             <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/:id" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<PageNotFound />} />
         </Routes>
