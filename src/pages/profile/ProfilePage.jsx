@@ -1,14 +1,28 @@
 import ProfileFavoriteRecipes from "../../components/profile/ProfileFavoriteRecipes"
 import ProfileHeader from "../../components/profile/ProfileHeader"
 import ProfileRecipeList from "../../components/profile/ProfileRecipeList"
+import useProfile from "../../hooks/profile/useProfile"
+import PageNotFound from "../error/PageNotFound"
+import { favoriteRecipes, cookingHistory } from "../../mocks/favorites"
 
 function ProfilePage() {
+
+    const { loading, user, errors } = useProfile(1)
+
+    if (loading) return <p role="alert">Loading . . .</p>
+    if (errors) return <p role="status">Error: {errors}</p>
+    if (!user) return <PageNotFound />
+
     return (
-        <section>
-            <h1>Profil</h1>
-            <ProfileHeader />
-            <ProfileFavoriteRecipes />
-            <ProfileRecipeList />
+        <section className="proile-page">
+            <p className="proile-eyebrow">Your little corner of the kitchen</p>
+            <ProfileHeader 
+                user={user} 
+                favoriteCount={favoriteRecipes.length} 
+                cookedCount={cookingHistory.length} 
+            />
+            <ProfileFavoriteRecipes recipes={favoriteRecipes} />
+            <ProfileRecipeList recipes={cookingHistory} />
         </section>
     )
 }
