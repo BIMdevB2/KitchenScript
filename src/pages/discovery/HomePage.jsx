@@ -1,24 +1,39 @@
-import HeroSection from '../../components/discovery/HeroSection.jsx';
-import FilterBar from '../../components/discovery/FilterBar.jsx';
+// src/pages/discovery/HomePage.jsx
+import { useState } from "react";
+import HeroSection from "../../components/discovery/HeroSection.jsx";
+import FilterBar from "../../components/discovery/FilterBar.jsx";
+import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx";
 
 function HomePage() {
-    return (
-        <section>
-            <div className="container">
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-            <p>div container</p>
+  function handleSelectCategory(categoryName) {
+    setSelectedCategory((prev) => (prev === categoryName ? "" : categoryName));
+  }
 
-                <HeroSection />
+  return (
+    <section>
+      <div className="container">
+        <HeroSection />
 
-                <FilterBar />
+        <FilterBar
+          selectedCategory={selectedCategory}
+          onSelectCategory={handleSelectCategory}
+        />
 
-                <p>texte</p>
+        <p>
+          {selectedCategory
+            ? `Fresh from the kitchen — ${selectedCategory}`
+            : "Fresh from the kitchen"}
+        </p>
 
-                <p><strong><i>recettes populaires</i></strong></p>
-
-            </div>
-        </section>
-    )
+        <DiscoveryMealGrid
+          selectedCategory={selectedCategory}
+          limit={6}
+        />
+      </div>
+    </section>
+  );
 }
 
 export default HomePage;

@@ -28,6 +28,7 @@
 }
 
 .heroButton {
+    color: white;
     background-color: #4A2E1B;
     padding: 10px 24px;
     max-height: fit-content;

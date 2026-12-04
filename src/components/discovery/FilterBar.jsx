@@ -1,22 +1,39 @@
-import styles from "./FilterBar.module.css";
+// src/components/discovery/FilterBar.jsx
+import { useCategories } from "../../hooks/discovery/useCategories";
 
-function FIlterBar() {
-    return(
-        <>
-            <div className="d-flex">
-                <p className="">A little of everything</p>
-                <div className="d-flex justify-content-center">
-                    <button type="button">All recipes</button>
-                    <button type="button">Breackfast</button>
-                    <button type="button">Lunch</button>
-                    <button type="button">Dinner</button>
-                    <button type="button">Desserts</button>
-                    <button type="button">Vegetarian</button>
-                    <button type="button">Quick & easy</button>
-                </div>
-            </div>
-        </>
+function FilterBar({ selectedCategory, onSelectCategory }) {
+    const { categories, loading, error } = useCategories();
+
+    if (loading) {
+        return <p>Chargement des catégories…</p>;
+    }
+
+    if (error) {
+        return <p role="alert">Erreur : {error}</p>;
+    }
+
+    return (
+        <div role="group" aria-label="Filtres par catégorie">
+            <button
+                type="button"
+                onClick={() => onSelectCategory("")}
+                aria-pressed={selectedCategory === ""}
+            >
+                Toutes (aléatoire)
+            </button>
+
+            {categories.map((category) => (
+                <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => onSelectCategory(category.name)}
+                    aria-pressed={selectedCategory === category.name}
+                >
+                    {category.name}
+                </button>
+            ))}
+        </div>
     );
 }
 
-export default FIlterBar;
+export default FilterBar;
