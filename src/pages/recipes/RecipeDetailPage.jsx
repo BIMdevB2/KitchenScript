@@ -3,7 +3,7 @@ import IngredientList from "../../components/recipes/IngredientList"
 import PreparationSteps from "../../components/recipes/PreparationSteps"
 import { useRecipe } from "../../hooks/recipes/useRecipe"
 import PageNotFound from "../error/PageNotFound"
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 
 function RecipesDetailPage() {
 
@@ -11,11 +11,11 @@ function RecipesDetailPage() {
     const {loading, recipe, errors} = useRecipe(recipeId)
 
     if (loading) {
-        return <p>Loading recipe . . .</p>
+        return <p className="recipes-status" role="status">Loading recipe . . .</p>
     }
 
     if (errors) {
-        return <p>There is an error ! check : {errors}</p>
+        return <p className="recipes-status recipes-status--error" role="alert">{errors}</p>
     }
 
     if (!recipe) {
@@ -23,10 +23,19 @@ function RecipesDetailPage() {
     }
 
     return (
-        <section>
-            <RecipeHeader recipe={recipe}/>
-            <IngredientList ingredients={recipe.ingredients}/>
-            <PreparationSteps instructions={recipe.instructions}/>
+        <section className="recipe-detail-page">
+            <nav className="recipe-breadcrumb" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+                <span aria-hidden="true">/</span>
+                <Link to="/recipes">Recipes</Link>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{recipe.title}</span>
+            </nav>
+            <RecipeHeader recipe={recipe} />
+            <div className="recipe-detail-content">
+                <IngredientList ingredients={recipe.ingredients} />
+                <PreparationSteps instructions={recipe.instructions} />
+            </div>
         </section>
     )
 }
