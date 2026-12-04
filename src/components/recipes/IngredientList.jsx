@@ -12,7 +12,7 @@ function IngredientList({ ingredients }) {
                         <li key={`${ingredient.quantity}-${ingredient.name}`}>
                             <input id={inputId} type="checkbox" />
                             <label htmlFor={inputId}>
-                                <span>{ingredient.quantity}</span>
+                                <span>{ingredient.quantity}</span>{' '}
                                 {ingredient.name}
                             </label>
                         </li>

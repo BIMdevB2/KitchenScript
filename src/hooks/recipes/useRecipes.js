@@ -22,9 +22,6 @@ export function useRecipes(query) {
         }
         if (query) {
             loadRecipes()
-        } else {
-            setRecipes([])
-            setLoading(false)
         }
     }, [query])
 
