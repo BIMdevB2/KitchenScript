@@ -1,0 +1,45 @@
+// src/components/discovery/RecipeCard.jsx
+import { useState } from "react";
+import styles from "./RecipeCard.module.css";
+
+function RecipeCard({ meal, onSelectMeal }) {
+  const [liked, setLiked] = useState(false);
+
+  if (!meal) return null;
+
+  function handleToggleLike(e) {
+    e.stopPropagation();
+    setLiked((prev) => !prev);
+  }
+
+  return (
+    <article className={styles.card} onClick={() => onSelectMeal?.(meal.id)}>
+      <div className={styles.imageWrap}>
+        <img src={meal.image} alt={meal.name} />
+        <button
+          type="button"
+          className={styles.heart}
+          aria-label={liked ? "Retirer des favoris" : "Ajouter aux favoris"}
+          aria-pressed={liked}
+          onClick={handleToggleLike}
+        >
+          <i className={liked ? "fa-solid fa-heart" : "fa-regular fa-heart"}></i>
+        </button>
+      </div>
+
+      <div className={styles.body}>
+        <div className={styles.tags}>
+          {meal.category && <span className={styles.tagCategory}>{meal.category}</span>}
+          {meal.time && <span className={styles.tagTime}>{meal.time} min</span>}
+        </div>
+        <h3>{meal.name}</h3>
+        <p>{meal.description}</p>
+        <button type="button" className={styles.cta}>
+          View Recipe <i className="fa-solid fa-arrow-up-right-from-square"></i>
+        </button>
+      </div>
+    </article>
+  );
+}
+
+export default RecipeCard;
