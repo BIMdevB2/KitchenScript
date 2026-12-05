@@ -1,6 +1,8 @@
 .heroBanner {
     width: 100%;
     background: linear-gradient(to right,#193E24,#527343);
+    position: relative;
+    overflow: hidden;
 }
 
 .heroLeft {
@@ -32,4 +34,19 @@
     background-color: #4A2E1B;
     padding: 10px 24px;
     max-height: fit-content;
+}
+
+.heroRight {
+    background: url("/img_heroSection_bg.jpg") center / cover no-repeat;
+    min-height: 200px;
+}
+
+@media (min-width: 768px) {
+    .heroRight {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        min-height: 0;
+    }
 }

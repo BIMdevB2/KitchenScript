@@ -13,9 +13,7 @@ function HeroSection() {
                     <button type='button' className={`rounded-3 ${styles.heroButton}`}>Explore  →</button>
                 </div>
             </div>
-            <div className={`col-12 col-md-6`}>
-                <p>côté droit</p>
-            </div>
+            <div className={`col-12 col-md-6 ${styles.heroRight}`}></div>
         </div>
     );
 }
