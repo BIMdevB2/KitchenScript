@@ -1,4 +1,23 @@
+*:has(> .site-header):has(.auth-page),
+*:has(> main):has(.auth-page) {
+    gap: 0 !important;
+    row-gap: 0 !important;
+    background-color: #faf7f2 !important;
+}
+
+main:has(.auth-page),
+*:has(> .auth-page) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background-color: #faf7f2 !important;
+}
+
 .auth-page {
+    width: 100%;
     min-height: calc(100vh - 140px);
     background-color: #faf7f2;
     display: flex;
