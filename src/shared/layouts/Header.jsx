@@ -13,10 +13,11 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const menuRef = useRef(null);
-  const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
+  const [, refresh] = useState(0);
+
+  const currentUser = getCurrentUser();
 
   useEffect(() => {
-    setCurrentUser(getCurrentUser());
     if (menuRef.current) {
       menuRef.current.open = false;
     }
@@ -24,7 +25,7 @@ function Header() {
 
   const handleLogout = () => {
     logoutUser();
-    setCurrentUser(null);
+    refresh((count) => count + 1);
     if (menuRef.current) {
       menuRef.current.open = false;
     }
