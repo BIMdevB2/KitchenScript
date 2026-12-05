@@ -64,7 +64,7 @@ function SignupPage() {
 
       <div>
         <nav aria-label="Authentication switch">
-          <Link to="/login">Sign In</Link>
+          <Link to="/login">Log In</Link>
           <span>Sign Up</span>
         </nav>
 

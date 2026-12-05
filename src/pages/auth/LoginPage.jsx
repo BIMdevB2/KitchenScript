@@ -51,12 +51,12 @@ function LoginPage() {
 
       <div>
         <nav aria-label="Authentication switch">
-          <span>Sign In</span>
+          <span>Log In</span>
           <Link to="/signup">Sign Up</Link>
         </nav>
 
         <h1>Welcome back.</h1>
-        <p>Sign in to pick up where your last good meal left off.</p>
+        <p>Log in to pick up where your last good meal left off.</p>
 
         {error && <p role="alert">{error}</p>}
 
@@ -115,7 +115,7 @@ function LoginPage() {
           </div>
 
           <button type="submit" disabled={isLoading}>
-            {isLoading ? "Signing In..." : "Sign In"}
+            {isLoading ? "Logging In..." : "Log In"}
           </button>
         </form>
 

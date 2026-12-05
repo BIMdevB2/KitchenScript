@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 
 import HomePage from "../pages/discovery/HomePage.jsx";
 import LoginPage from "../pages/auth/LoginPage.jsx";
+import SignupPage from "../pages/auth/SignupPage.jsx";
 import RecipesPage from "../pages/recipes/RecipesPage.jsx";
 import CookingPage from "../pages/cooking/CookingPage.jsx";
 import CategoriesPage from "../pages/categories/CategoriesPage.jsx";
@@ -10,7 +11,6 @@ import FavoritesPage from "../pages/favorites/FavoritesPage.jsx";
 import ProfilePage from "../pages/profile/ProfilePage.jsx";
 import AdminPage from "../pages/admin/AdminPage.jsx";
 import PageNotFound from "../pages/error/PageNotFound.jsx";
-import SignupPage from "../pages/auth/SignupPage.jsx";
 
 export default function AppRouter() {
   return (
@@ -18,6 +18,7 @@ export default function AppRouter() {
       <Route path="/" element={<HomePage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signin" element={<LoginPage />} />
       <Route path="/recipes" element={<RecipesPage />} />
       <Route path="/search" element={<SearchPage />} />
       <Route path="/recipes/:recipeId/cook" element={<CookingPage />} />
