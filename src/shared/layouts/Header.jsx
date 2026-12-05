@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { getCurrentUser, logoutUser } from "../../api/authApi.js";
+import fullLogo from "../../assets/Full-logo-without-bg.png";
 
 const navigationLinks = [
   { to: "/", label: "Home", end: true },
@@ -41,11 +42,16 @@ function Header() {
     <nav className="site-header" aria-label="Header navigation">
       <div className="site-header__inner">
         <Link className="brand" to="/" aria-label="KitchenScript home">
-          {/* <img src="" alt="" /> */}
-          <span className="brand__wordmark">
-            <span className="brand__name">KitchenScript</span>
-            <span className="brand__tagline">&gt; npm run cook</span>
-          </span>
+          <img
+            src={fullLogo}
+            alt="KitchenScript"
+            style={{
+              height: "74px",
+              width: "auto",
+              display: "block",
+              margin: "-10px 0 -12px -8px",
+            }}
+          />
         </Link>
 
         <div className="site-header__links">
