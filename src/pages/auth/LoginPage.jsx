@@ -90,7 +90,7 @@ function LoginPage() {
 
         <div className="auth-card__main">
           <nav className="auth-tabs" aria-label="Authentication switch">
-            <span className="auth-tabs__link is-active">Sign In</span>
+            <span className="auth-tabs__link is-active">Log In</span>
             <Link to="/signup" className="auth-tabs__link">
               Sign Up
             </Link>

@@ -18,7 +18,6 @@ export default function AppRouter() {
       <Route path="/" element={<HomePage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/signin" element={<LoginPage />} />
       <Route path="/recipes" element={<RecipesPage />} />
       <Route path="/search" element={<SearchPage />} />
       <Route path="/recipes/:recipeId/cook" element={<CookingPage />} />
