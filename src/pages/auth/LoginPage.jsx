@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { loginUser } from "../../api/authApi.js";
+import logoIcon from "../../assets/Small-logo-without-bg.png";
 import "./AuthPage.css";
 
 function LoginPage() {
@@ -32,11 +33,14 @@ function LoginPage() {
       <div className="auth-card">
         <div className="auth-card__aside">
           <div className="auth-aside__brand">
-            <span className="auth-aside__logo" aria-hidden="true">
-              &lt;/&gt;
+            <span className="auth-aside__logo">
+              <img src={logoIcon} alt="" className="auth-aside__logo-img" />
             </span>
-            <div>
-              <span className="auth-aside__brand-name">KitchenScript</span>
+            <div className="auth-aside__brand-text">
+              <span className="auth-aside__brand-name">
+                <strong>Kitchen</strong>
+                <em>Script</em>
+              </span>
               <span className="auth-aside__brand-tag">&gt; npm run cook</span>
             </div>
           </div>
@@ -86,7 +90,7 @@ function LoginPage() {
 
         <div className="auth-card__main">
           <nav className="auth-tabs" aria-label="Authentication switch">
-            <span className="auth-tabs__link is-active">Log In</span>
+            <span className="auth-tabs__link is-active">Sign In</span>
             <Link to="/signup" className="auth-tabs__link">
               Sign Up
             </Link>
@@ -95,7 +99,7 @@ function LoginPage() {
           <div className="auth-header">
             <h1 className="auth-header__title">Welcome back.</h1>
             <p className="auth-header__subtitle">
-              Log in to pick up where your last good meal left off.
+              Sign in to pick up where your last good meal left off.
             </p>
           </div>
 
@@ -204,7 +208,7 @@ function LoginPage() {
             </div>
 
             <button type="submit" className="auth-submit" disabled={isLoading}>
-              {isLoading ? "Logging In..." : "Log In"}
+              {isLoading ? "Signing In..." : "Sign In"}
             </button>
           </form>
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { signupUser } from "../../api/authApi.js";
+import logoIcon from "../../assets/Small-logo-without-bg.png";
 import "./AuthPage.css";
 
 const CUISINE_OPTIONS = [
@@ -44,11 +45,14 @@ function SignupPage() {
       <div className="auth-card">
         <div className="auth-card__aside">
           <div className="auth-aside__brand">
-            <span className="auth-aside__logo" aria-hidden="true">
-              &lt;/&gt;
+            <span className="auth-aside__logo">
+              <img src={logoIcon} alt="" className="auth-aside__logo-img" />
             </span>
-            <div>
-              <span className="auth-aside__brand-name">KitchenScript</span>
+            <div className="auth-aside__brand-text">
+              <span className="auth-aside__brand-name">
+                <strong>Kitchen</strong>
+                <em>Script</em>
+              </span>
               <span className="auth-aside__brand-tag">&gt; npm run cook</span>
             </div>
           </div>
@@ -97,7 +101,7 @@ function SignupPage() {
         <div className="auth-card__main">
           <nav className="auth-tabs" aria-label="Authentication switch">
             <Link to="/login" className="auth-tabs__link">
-              Log In
+              Sign In
             </Link>
             <span className="auth-tabs__link is-active">Sign Up</span>
           </nav>
@@ -105,7 +109,7 @@ function SignupPage() {
           <div className="auth-header">
             <h1 className="auth-header__title">Your table is ready.</h1>
             <p className="auth-header__subtitle">
-              Clear, step-by-step instructions for every dish.
+              Join the KitchenScript to discover all kinds of specialties.
             </p>
           </div>
 
@@ -118,7 +122,7 @@ function SignupPage() {
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
               <label className="auth-field__label" htmlFor="signup-fullname">
-                Full name
+                Fullname
               </label>
               <div className="auth-field__control">
                 <svg
@@ -253,7 +257,9 @@ function SignupPage() {
                   </svg>
                 </button>
               </div>
-              <small className="auth-field__hint">At least 8 characters.</small>
+              <small className="auth-field__hint">
+                At least 8 characters, including a number.
+              </small>
             </div>
 
             <button type="submit" className="auth-submit" disabled={isLoading}>
