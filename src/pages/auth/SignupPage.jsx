@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { signupUser } from "../../api/auth/authApi.js";
+import { signupUser } from "../../api/authApi.js";
 
 const CUISINE_OPTIONS = [
   "Italian",
@@ -136,7 +136,7 @@ function SignupPage() {
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
-            <small>At least 8 characters, including a number.</small>
+            <small>At least 8 characters.</small>
           </div>
 
           <button type="submit" disabled={isLoading}>

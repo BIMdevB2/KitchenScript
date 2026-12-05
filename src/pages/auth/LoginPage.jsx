@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { loginUser } from "../../api/auth/authApi.js";
+import { loginUser } from "../../api/authApi.js";
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -104,7 +104,14 @@ function LoginPage() {
               Remember me
             </label>
 
-            <button type="button">Forgot password?</button>
+            <button
+              type="button"
+              onClick={() =>
+                setError("Password reset is not available in this demo.")
+              }
+            >
+              Forgot password?
+            </button>
           </div>
 
           <button type="submit" disabled={isLoading}>
