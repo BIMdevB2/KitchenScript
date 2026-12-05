@@ -40,16 +40,24 @@ function Header() {
 
   return (
     <nav className="site-header" aria-label="Header navigation">
-      <div className="site-header__inner">
+      <div
+        className="site-header__inner"
+        style={{
+          width: "100%",
+          maxWidth: "100%",
+          padding: "0 3rem",
+          boxSizing: "border-box",
+        }}
+      >
         <Link className="brand" to="/" aria-label="KitchenScript home">
           <img
             src={fullLogo}
             alt="KitchenScript"
             style={{
-              height: "74px",
+              height: "106px",
               width: "auto",
               display: "block",
-              margin: "-10px 0 -12px -8px",
+              margin: "-18px 0 -20px -22px",
             }}
           />
         </Link>

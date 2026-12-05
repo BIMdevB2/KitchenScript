@@ -122,7 +122,7 @@ function SignupPage() {
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
               <label className="auth-field__label" htmlFor="signup-fullname">
-                Fullname
+                Full name
               </label>
               <div className="auth-field__control">
                 <svg
