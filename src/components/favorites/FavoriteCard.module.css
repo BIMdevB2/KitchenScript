@@ -1,0 +1,95 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #ece5d8;
+    border-radius: 14px;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 11 / 5;
+    object-fit: cover;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px 12px 12px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--fav-beige);
+}
+
+.category {
+    background: #e6efe1;
+    color: var(--fav-green);
+}
+
+.title {
+    margin: 12px 0 4px;
+    font-family: var(--fav-serif);
+}
+
+.description {
+    margin: 0 0 14px;
+    color: var(--fav-muted);
+}
+
+/* margin-top: auto colle le bouton en bas, quelle que soit la hauteur du texte */
+.action {
+    margin-top: auto;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--fav-green);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+.heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--fav-green);
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.done {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fav-green);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Le ✓ garde sa place quand il est masqué : le badge ne change pas de largeur */
+.checkHidden {
+    visibility: hidden;
+}
