@@ -1,33 +1,56 @@
 import { Link } from "react-router"
 import styles from "./FavoriteCard.module.css"
 
-function FavoriteCard({ favorite, isCooked = false, onRemoveFavorite }) {
+function FavoriteCard({
+    favorite,
+    isFavorite = false,
+    isCooked = false,
+    onToggleFavorite,
+    onToggleCooked,
+}) {
     return (
-        <article className={`recipe-card ${styles.card}`}>
-            <Link className="recipe-card__link" to={`/recipes/${favorite.id}`}>
-                <div className="recipe-card__image-wrap">
-                    <img src={favorite.image} alt={favorite.title} loading="lazy" />
-                </div>
-                <div className="recipe-card__content">
-                    <div className="recipe-card__tags">
-                        {favorite.category && <span>{favorite.category}</span>}
-                        {favorite.area && <span>{favorite.area}</span>}
-                    </div>
-                    <h2>{favorite.title}</h2>
-                    {favorite.instructions && <p>{favorite.instructions}</p>}
-                    <span className="recipe-card__action">View recipe <span aria-hidden="true">→</span></span>
-                </div>
-            </Link>
+        <article className={styles.card}>
+            <div className={styles.imageWrap}>
+                <img className={styles.image} src={favorite.image} alt={favorite.title} loading="lazy" />
+            </div>
 
-            {isCooked && <span className={styles.done}>✓ Done</span>}
+            <div className={styles.content}>
+                <div className={styles.tags}>
+                    {favorite.category && <span className={`${styles.tag} ${styles.category}`}>{favorite.category}</span>}
+                    {favorite.area && <span className={styles.tag}>{favorite.area}</span>}
+                </div>
+                <h2 className={styles.title}>{favorite.title}</h2>
+                {favorite.instructions && <p className={styles.description}>{favorite.instructions}</p>}
+
+                <Link className={styles.action} to={`/recipes/${favorite.id}`}>
+                    View recipe <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </Link>
+            </div>
+
+            <button
+                type="button"
+                className={styles.done}
+                aria-pressed={isCooked}
+                aria-label={isCooked ? "Mark as not done" : "Mark as done"}
+                onClick={() => onToggleCooked(favorite.id)}
+            >
+                <i
+                    className={`fa-solid fa-check ${isCooked ? "" : styles.checkHidden}`}
+                    aria-hidden="true"
+                ></i> Done
+            </button>
 
             <button
                 type="button"
                 className={styles.heart}
-                aria-label="Remove from favorites"
-                onClick={() => onRemoveFavorite(favorite.id)}
+                aria-pressed={isFavorite}
+                aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                onClick={() => onToggleFavorite(favorite.id)}
             >
-                <i className="fa-solid fa-heart"></i>
+                <i
+                    className={`${isFavorite ? "fa-solid" : "fa-regular"} fa-heart`}
+                    aria-hidden="true"
+                ></i>
             </button>
         </article>
     )

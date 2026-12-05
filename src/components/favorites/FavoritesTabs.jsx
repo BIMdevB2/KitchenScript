@@ -1,9 +1,11 @@
+import styles from "./FavoritesTabs.module.css"
+
 function FavoritesTabs({ activeTab, allCount, cookedCount, onChangeTab }) {
     return (
-        <div className="favorites-tabs">
+        <div className={styles.tabs}>
             <button
                 type="button"
-                className={`favorites-tabs__tab ${activeTab === "all" ? "is-active" : ""}`}
+                className={`${styles.tab} ${activeTab === "all" ? styles.active : ""}`}
                 aria-pressed={activeTab === "all"}
                 onClick={() => onChangeTab("all")}
             >
@@ -11,7 +13,7 @@ function FavoritesTabs({ activeTab, allCount, cookedCount, onChangeTab }) {
             </button>
             <button
                 type="button"
-                className={`favorites-tabs__tab ${activeTab === "cooked" ? "is-active" : ""}`}
+                className={`${styles.tab} ${activeTab === "cooked" ? styles.active : ""}`}
                 aria-pressed={activeTab === "cooked"}
                 onClick={() => onChangeTab("cooked")}
             >

@@ -1,0 +1,26 @@
+.page {
+    --fav-bg: #fdfbf6;
+    --fav-beige: #f3ede3;
+    --fav-green: #2d5a2d;
+    --fav-green-soft: #e6efe1;
+    --fav-brown: #4a2c1c;
+    --fav-muted: #7a6f63;
+    --fav-border: #ece5d8;
+    --fav-serif: "Fraunces", Georgia, serif;
+    --fav-mono: "DM Mono", ui-monospace, monospace;
+
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) 24px;
+    background: var(--fav-bg);
+    color: var(--fav-brown);
+}
+
+.footer {
+    margin: 40px 0 0;
+    text-align: center;
+    font-family: var(--fav-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fav-muted);
+}

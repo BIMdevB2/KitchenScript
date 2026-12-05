@@ -9,8 +9,5 @@ export function useFavoriteMeals(ids) {
     const fetcher = useCallback(() => getFavoriteMeals(initialIds), [initialIds]);
     const { data, loading, error } = useFetch(fetcher, [initialIds]);
 
-    // Retirer un favori filtre la liste déjà chargée, sans nouvel appel API
-    const meals = data.filter((meal) => ids.includes(meal.id));
-
-    return { meals, loading, error };
+    return { meals: data, loading, error };
 }
