@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 import styles from "./FavoriteCard.module.css"
 
-function FavoriteCard({ favorite, onRemoveFavorite }) {
+function FavoriteCard({ favorite, isCooked = false, onRemoveFavorite }) {
     return (
         <article className={`recipe-card ${styles.card}`}>
             <Link className="recipe-card__link" to={`/recipes/${favorite.id}`}>
@@ -18,6 +18,8 @@ function FavoriteCard({ favorite, onRemoveFavorite }) {
                     <span className="recipe-card__action">View recipe <span aria-hidden="true">→</span></span>
                 </div>
             </Link>
+
+            {isCooked && <span className={styles.done}>✓ Done</span>}
 
             <button
                 type="button"
