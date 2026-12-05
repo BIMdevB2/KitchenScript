@@ -1,18 +1,21 @@
-function ErrorAlert ({ error, onRetry }){
-    if(!error){
-        return null;
-    }
+import './ErrorAlert.css';
 
-    return (
-        <div role="alert">
-            <span>{error.message}</span>
+function ErrorAlert({ error, onRetry }) {
+  if (!error) {
+    return null;
+  }
 
-            {error.status === 500 && onRetry && (
-                <button type="button" onClick={onRetry}>Try again</button>
-            )}
+  return (
+    <div className="error-alert" role="alert">
+      <span>{error.message}</span>
 
-        </div>
-    );
+      {error.status === 500 && onRetry && (
+        <button type="button" className="error-alert__retry" onClick={onRetry}>
+          Try again
+        </button>
+      )}
+    </div>
+  );
 }
 
 export default ErrorAlert;

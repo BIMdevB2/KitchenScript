@@ -1,0 +1,29 @@
+.error-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 8px;
+  background-color: #fdf2f2;
+  border: 1px solid #e0a8a8;
+  color: #8b2626;
+  font-size: 0.925rem;
+  margin-bottom: 1.25rem;
+}
+
+.error-alert__retry {
+  background-color: #8b2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.error-alert__retry:hover {
+  background-color: #6f1d1d;
+}
