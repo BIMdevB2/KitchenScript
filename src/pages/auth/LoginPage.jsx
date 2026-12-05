@@ -1,15 +1,29 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { loginUser } from "../../api/auth/authApi.js";
 
 function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login submitted:', { email, password, rememberMe });
+    setError("");
+    setIsLoading(true);
+
+    try {
+      await loginUser(email, password);
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -27,14 +41,12 @@ function LoginPage() {
         </p>
 
         <ul>
-            <li>Save the recipes you come back to</li>
-            <li>Discover new dishes by cuisine or mood</li>
-            <li>Make every meal a small occasion</li>
+          <li>Save the recipes you come back to</li>
+          <li>Discover new dishes by cuisine or mood</li>
+          <li>Make every meal a small occasion</li>
         </ul>
 
-        <blockquote>
-          “The best memories are made around the table.”
-        </blockquote>
+        <blockquote>“The best memories are made around the table.”</blockquote>
       </div>
 
       <div>
@@ -45,6 +57,8 @@ function LoginPage() {
 
         <h1>Welcome back.</h1>
         <p>Sign in to pick up where your last good meal left off.</p>
+
+        {error && <p role="alert">{error}</p>}
 
         <form onSubmit={handleSubmit}>
           <div>
@@ -64,7 +78,7 @@ function LoginPage() {
             <div>
               <input
                 id="login-password"
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
@@ -74,7 +88,7 @@ function LoginPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
               >
-                {showPassword ? 'Hide' : 'Show'}
+                {showPassword ? "Hide" : "Show"}
               </button>
             </div>
           </div>
@@ -93,7 +107,9 @@ function LoginPage() {
             <button type="button">Forgot password?</button>
           </div>
 
-          <button type="submit">Sign In</button>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Signing In..." : "Sign In"}
+          </button>
         </form>
 
         <p>

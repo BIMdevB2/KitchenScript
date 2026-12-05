@@ -1,32 +1,41 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { signupUser } from "../../api/auth/authApi.js";
 
 const CUISINE_OPTIONS = [
-  'Italian',
-  'French',
-  'Japanese',
-  'Mexican',
-  'Mediterranean',
-  'Indian',
-  'Thai',
-  'Other',
+  "Italian",
+  "French",
+  "Japanese",
+  "Mexican",
+  "Mediterranean",
+  "Indian",
+  "Thai",
+  "Other",
 ];
 
 function SignupPage() {
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [favoriteCuisine, setFavoriteCuisine] = useState('');
-  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [favoriteCuisine, setFavoriteCuisine] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Signup submitted:', {
-      fullName,
-      email,
-      favoriteCuisine,
-      password,
-    });
+    setError("");
+    setIsLoading(true);
+
+    try {
+      await signupUser({ fullName, email, favoriteCuisine, password });
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -48,9 +57,7 @@ function SignupPage() {
           <li>Clear, step-by-step instructions for every dish</li>
         </ul>
 
-        <blockquote>
-          “The best memories are made around the table.”
-        </blockquote>
+        <blockquote>“The best memories are made around the table.”</blockquote>
 
         <p>A NOTE FROM OUR KITCHEN</p>
       </div>
@@ -63,6 +70,8 @@ function SignupPage() {
 
         <h1>Your table is ready.</h1>
         <p>Clear, step-by-step instructions for every dish.</p>
+
+        {error && <p role="alert">{error}</p>}
 
         <form onSubmit={handleSubmit}>
           <div>
@@ -113,7 +122,7 @@ function SignupPage() {
             <div>
               <input
                 id="signup-password"
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password"
@@ -124,13 +133,15 @@ function SignupPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
               >
-                {showPassword ? 'Hide' : 'Show'}
+                {showPassword ? "Hide" : "Show"}
               </button>
             </div>
             <small>At least 8 characters, including a number.</small>
           </div>
 
-          <button type="submit">Create Account</button>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Creating Account..." : "Create Account"}
+          </button>
         </form>
 
         <p>By signing up, you agree to our Terms &amp; Privacy Policy.</p>
