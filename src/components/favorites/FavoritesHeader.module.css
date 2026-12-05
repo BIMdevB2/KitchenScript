@@ -4,7 +4,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 20px 24px;
-    margin-bottom: clamp(20px, 4vw, 32px);
+    margin-bottom: 28px;
 }
 
 .intro {
@@ -22,9 +22,6 @@
 .title {
     margin: 8px 0;
     font-family: var(--fav-serif);
-    font-weight: 500;
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    color: var(--fav-brown);
 }
 
 .text {
@@ -45,11 +42,6 @@
 .countNumber {
     font-family: var(--fav-serif);
     font-weight: 500;
-    font-size: clamp(1.8rem, 5vw, 2.4rem);
     line-height: 1;
     color: var(--fav-green);
-}
-
-.countLabel {
-    color: var(--fav-brown);
 }

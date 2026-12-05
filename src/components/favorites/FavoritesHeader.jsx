@@ -10,7 +10,7 @@ function FavoritesHeader({ savedCount }) {
             </div>
             <p className={styles.count}>
                 <strong className={styles.countNumber}>{String(savedCount).padStart(2, "0")}</strong>
-                <span className={styles.countLabel}>recipes saved</span>
+                <span>recipes saved</span>
             </p>
         </header>
     )

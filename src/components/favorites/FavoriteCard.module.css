@@ -4,19 +4,14 @@
     flex-direction: column;
     overflow: hidden;
     background: #fff;
-    border: 1px solid var(--fav-border);
+    border: 1px solid #ece5d8;
     border-radius: 14px;
-}
-
-.imageWrap {
-    aspect-ratio: 11 / 5;
-    overflow: hidden;
 }
 
 .image {
     display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 11 / 5;
     object-fit: cover;
 }
 
@@ -37,42 +32,31 @@
     padding: 3px 10px;
     border-radius: 999px;
     background: var(--fav-beige);
-    color: var(--fav-brown);
 }
 
 .category {
-    background: var(--fav-green-soft);
+    background: #e6efe1;
     color: var(--fav-green);
 }
 
 .title {
     margin: 12px 0 4px;
     font-family: var(--fav-serif);
-    font-weight: 500;
-    color: var(--fav-brown);
 }
 
-/* 2 lignes max pour garder des cartes de même hauteur */
 .description {
     margin: 0 0 14px;
     color: var(--fav-muted);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
-/* Bouton "View recipe" toujours collé en bas de la carte */
+/* margin-top: auto colle le bouton en bas, quelle que soit la hauteur du texte */
 .action {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
     margin-top: auto;
     padding: 10px 14px;
     border-radius: 8px;
     background: var(--fav-green);
     color: #fff;
+    text-align: center;
     text-decoration: none;
 }
 
@@ -80,39 +64,29 @@
     position: absolute;
     top: 10px;
     right: 10px;
-    z-index: 1;
     width: 32px;
     height: 32px;
-    padding: 0;
     border: 0;
     border-radius: 50%;
     background: #fff;
-    color: #2D5A2D;
+    color: var(--fav-green);
     font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .done {
     position: absolute;
     top: 10px;
     left: 10px;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
     padding: 4px 10px;
     border: 0;
     border-radius: 999px;
     background: #fff;
-    color: #2D5A2D;
+    color: var(--fav-green);
     font-size: 12px;
-    font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 /* Le ✓ garde sa place quand il est masqué : le badge ne change pas de largeur */

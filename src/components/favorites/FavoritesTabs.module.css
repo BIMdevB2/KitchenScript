@@ -1,8 +1,7 @@
 .tabs {
     display: flex;
-    flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: clamp(20px, 4vw, 32px);
+    margin-bottom: 28px;
 }
 
 .tab {
@@ -10,7 +9,7 @@
     border: 0;
     border-radius: 999px;
     background: var(--fav-beige);
-    color: var(--fav-brown);
+    color: inherit;
     cursor: pointer;
 }
 

@@ -10,9 +10,7 @@ function FavoriteCard({
 }) {
     return (
         <article className={styles.card}>
-            <div className={styles.imageWrap}>
-                <img className={styles.image} src={favorite.image} alt={favorite.title} loading="lazy" />
-            </div>
+            <img className={styles.image} src={favorite.image} alt={favorite.title} loading="lazy" />
 
             <div className={styles.content}>
                 <div className={styles.tags}>

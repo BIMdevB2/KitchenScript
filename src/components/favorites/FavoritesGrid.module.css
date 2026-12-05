@@ -1,8 +1,6 @@
 .title {
     margin: 0 0 4px;
     font-family: var(--fav-serif);
-    font-weight: 500;
-    color: var(--fav-brown);
 }
 
 .subtitle {
@@ -10,7 +8,6 @@
     color: var(--fav-muted);
 }
 
-/* Autant de colonnes que la largeur le permet : 3 → 2 → 1, sans media query */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
