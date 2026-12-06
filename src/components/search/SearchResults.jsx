@@ -1,5 +1,5 @@
 import SearchCard from "./SearchCard.jsx"
-import styles from "./SearchResults.module.css"
+import styles from "../../assets/css/search/SearchResults.module.css"
 
 function SearchResults({
     meals,

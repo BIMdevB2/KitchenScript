@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import styles from "./SearchCard.module.css"
+import styles from "../../assets/css/search/SearchCard.module.css"
 
 function SearchCard({ meal }) {
     return (

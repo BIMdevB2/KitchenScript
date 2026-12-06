@@ -3,7 +3,7 @@ import { useRecipeSearch } from "../../hooks/search/useRecipeSearch.js"
 import SearchHeader from "../../components/search/SearchHeader.jsx"
 import SearchFilters from "../../components/search/SearchFilters.jsx"
 import SearchResults from "../../components/search/SearchResults.jsx"
-import styles from "./SearchPage.module.css"
+import styles from "../../assets/css/search/SearchPage.module.css"
 
 function SearchPage() {
     const { categories } = useCategories()

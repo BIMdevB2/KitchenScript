@@ -1,4 +1,4 @@
-import styles from "./SearchHeader.module.css"
+import styles from "../../assets/css/search/SearchHeader.module.css"
 
 function SearchHeader() {
     return (

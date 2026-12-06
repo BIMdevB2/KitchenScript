@@ -1,5 +1,5 @@
 import { useState } from "react"
-import styles from "./SearchFilters.module.css"
+import styles from "../../assets/css/search/SearchFilters.module.css"
 
 function SearchFilters({ categories, onSearch, onReset }) {
     // Valeurs en cours de saisien, non appliquée jusqu'au clic sur "Search recipes"
