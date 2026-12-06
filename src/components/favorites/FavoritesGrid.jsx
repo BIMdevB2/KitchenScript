@@ -1,5 +1,5 @@
 import FavoriteCard from "./FavoriteCard.jsx"
-import styles from "./FavoritesGrid.module.css"
+import styles from "../../assets/css/favorites/FavoritesGrid.module.css"
 
 function FavoritesGrid({
     favorites,

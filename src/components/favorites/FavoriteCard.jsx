@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import styles from "./FavoriteCard.module.css"
+import styles from "../../assets/css/favorites/FavoriteCard.module.css"
 
 function FavoriteCard({
     favorite,

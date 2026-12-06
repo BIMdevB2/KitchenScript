@@ -1,4 +1,4 @@
-import styles from "./FavoritesTabs.module.css"
+import styles from "../../assets/css/favorites/FavoritesTabs.module.css"
 
 function FavoritesTabs({ activeTab, allCount, cookedCount, onChangeTab }) {
     return (

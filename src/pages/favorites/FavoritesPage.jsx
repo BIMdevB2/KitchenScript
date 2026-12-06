@@ -5,7 +5,7 @@ import { mockFavoriteIds, mockCookedIds } from "../../mocks/favorites.js"
 import FavoritesHeader from "../../components/favorites/FavoritesHeader.jsx"
 import FavoritesTabs from "../../components/favorites/FavoritesTabs.jsx"
 import FavoritesGrid from "../../components/favorites/FavoritesGrid.jsx"
-import styles from "./FavoritesPage.module.css"
+import styles from "../../assets/css/favorites/FavoritesPage.module.css"
 
 function toggleId(list, id) {
     return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]

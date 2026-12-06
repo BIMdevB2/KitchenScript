@@ -1,4 +1,4 @@
-import styles from "./FavoritesHeader.module.css"
+import styles from "../../assets/css/favorites/FavoritesHeader.module.css"
 
 function FavoritesHeader({ savedCount }) {
     return (
