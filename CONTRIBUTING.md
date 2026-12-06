@@ -2,8 +2,8 @@
 
 Thank you for your interest in contributing to KitchenScript.
 
-This document explains how to set up the project, propose changes, and submit pull requests. 
-For the project overview and setup instructions, see [`README.md`](README.md). 
+This document explains how to set up the project, propose changes, and submit pull requests.
+For the project overview and setup instructions, see [`README.md`](README.md).
 For the folder organization and frontend conventions, see [`ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Getting started
@@ -38,14 +38,14 @@ npm run dev
 
 Use short-lived branches with a clear prefix:
 
-| Prefix | Use |
-|---|---|
-| `feat/` | New feature or user-facing improvement |
-| `fix/` | Bug fix |
-| `docs/` | Documentation update |
-| `refactor/` | Code improvement without changing behavior |
-| `test/` | Test addition or improvement |
-| `chore/` | Tooling, dependencies, or repository maintenance |
+| Prefix        | Use                                              |
+| ------------- | ------------------------------------------------ |
+| `feat/`     | New feature or user-facing improvement           |
+| `fix/`      | Bug fix                                          |
+| `docs/`     | Documentation update                             |
+| `refactor/` | Code improvement without changing behavior       |
+| `test/`     | Test addition or improvement                     |
+| `chore/`    | Tooling, dependencies, or repository maintenance |
 
 Examples:
 
@@ -87,7 +87,7 @@ chore: configure ESLint
 
 ## Tests and checks
 
-Unit and component tests use Vitest and React Testing Library. Add focused tests for new behavior and bug fixes in 
+Unit and component tests use Vitest and React Testing Library. Add focused tests for new behavior and bug fixes in
 `tests/unit/`, organized by domain or application area. The `tests/e2e/` directory is reserved for end-to-end tests;
 no end-to-end test runner is configured yet.
 
@@ -111,8 +111,8 @@ npm run test:watch
 2. Make small, focused changes.
 3. Run the checks described in [Tests and checks](#tests-and-checks).
 4. Update the relevant documentation.
-5. Push your branch to your fork and open a pull request against `BIMdevB2/KitchenScript`'s `main` branch, 
-    using the template below.
+5. Push your branch to your fork and open a pull request against `BIMdevB2/KitchenScript`'s `main` branch,
+   using the template below.
 6. Request a review from another contributor.
 7. Address feedback and update the pull request if needed.
 
