@@ -1,0 +1,28 @@
+.title {
+    font-family: var(--search-serif);
+}
+
+.count,
+.status {
+    color: var(--search-muted);
+}
+
+.error {
+    color: #a33a2a;
+}
+
+/* Autant de colonnes que la largeur le permet : 3 → 2 → 1, sans media query */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.more {
+    background: var(--search-green);
+    color: #fff;
+}
+
+.more:disabled {
+    opacity: 0.6;
+}

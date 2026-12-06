@@ -1,7 +1,8 @@
 import { useState } from "react"
+import styles from "./SearchFilters.module.css"
 
 function SearchFilters({ categories, onSearch, onReset }) {
-    // Valeurs en cours de saisie : elles ne sont appliquées qu'au clic sur "Search recipes"
+    // Valeurs en cours de saisien, non appliquée jusqu'au clic sur "Search recipes"
     const [text, setText] = useState("")
     const [category, setCategory] = useState("")
 
@@ -17,10 +18,17 @@ function SearchFilters({ categories, onSearch, onReset }) {
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            <div>
-                <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <form
+            className={`${styles.filters} d-flex flex-wrap align-items-center gap-3 p-3 rounded-4 mb-4`}
+            onSubmit={handleSubmit}
+        >
+            <div className={`${styles.field} position-relative`}>
+                <i
+                    className={`${styles.icon} fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3 pe-none`}
+                    aria-hidden="true"
+                ></i>
                 <input
+                    className="form-control border-0 ps-5"
                     type="search"
                     aria-label="Search recipes"
                     placeholder="Search recipes, ingredients, or a little inspiration…"
@@ -30,6 +38,7 @@ function SearchFilters({ categories, onSearch, onReset }) {
             </div>
 
             <select
+                className="form-select w-auto border-0"
                 aria-label="Category"
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
@@ -40,8 +49,12 @@ function SearchFilters({ categories, onSearch, onReset }) {
                 ))}
             </select>
 
-            <button type="submit">Search recipes</button>
-            <button type="button" onClick={handleReset}>Reset</button>
+            <button className={`${styles.search} border-0 rounded-3 px-4 py-2`} type="submit">
+                Search recipes
+            </button>
+            <button className={`${styles.reset} border-0 rounded-3 px-4 py-2`} type="button" onClick={handleReset}>
+                Reset
+            </button>
         </form>
     )
 }

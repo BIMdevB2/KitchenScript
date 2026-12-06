@@ -1,4 +1,5 @@
 import SearchCard from "./SearchCard.jsx"
+import styles from "./SearchResults.module.css"
 
 function SearchResults({
     meals,
@@ -11,32 +12,37 @@ function SearchResults({
     onShowMore,
 }) {
     if (loading) {
-        return <p role="status">Loading recipes . . .</p>
+        return <p className={`${styles.status} text-center py-5 mb-0`} role="status">Loading recipes . . .</p>
     }
 
     if (error) {
-        return <p role="alert">{error}</p>
+        return <p className={`${styles.error} text-center py-5 mb-0`} role="alert">{error}</p>
     }
 
     if (meals.length === 0) {
-        return <p>No recipes found.</p>
+        return <p className={`${styles.status} text-center py-5 mb-0`}>No recipes found.</p>
     }
 
     return (
         <section>
-            <h2>The whole recipe book</h2>
-            <p>{countLabel} recipes · A little of everything</p>
+            <h2 className={`${styles.title} fs-4 mb-1`}>The whole recipe book</h2>
+            <p className={`${styles.count} mb-4`}>{countLabel} recipes · A little of everything</p>
 
-            <div>
+            <div className={styles.grid}>
                 {meals.map((meal) => (
                     <SearchCard key={meal.id} meal={meal} />
                 ))}
             </div>
 
-            {moreError && <p role="alert">{moreError}</p>}
+            {moreError && <p className={`${styles.error} text-center mt-3 mb-0`} role="alert">{moreError}</p>}
 
             {hasMore && (
-                <button type="button" disabled={loadingMore} onClick={onShowMore}>
+                <button
+                    className={`${styles.more} d-block mx-auto mt-4 border-0 rounded-3 px-4 py-2`}
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={onShowMore}
+                >
                     {loadingMore ? "Loading . . ." : "Search more"}
                 </button>
             )}
