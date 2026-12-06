@@ -1,0 +1,41 @@
+/*  HEROSECTION  */
+
+.HeroSection {
+    display: flex;
+    justify-content: center;
+}
+
+/*  FILTERBAR  */
+
+.FilterBar {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1rem 0rem;
+}
+
+.FilterBarText p{
+    min-width: 162px;
+    height: fit-content;
+}
+
+@media (min-width: 1200px) {
+    .FilterBarText {
+        display: flex;
+        flex-direction: column;
+        max-width: 162px;
+        align-self: flex-start;
+    }
+
+    .FilterBarText div {
+        flex: 1 1 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .FilterBarText div p {
+        margin: 0%;
+        padding: 10px 0;
+    }
+}
