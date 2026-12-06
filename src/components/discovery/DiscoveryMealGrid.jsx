@@ -1,4 +1,3 @@
-// src/components/discovery/DiscoveryMealGrid.jsx
 import { useDiscoveryMeals } from "../../hooks/discovery/useDicoveryMeals";
 import RecipeCard from "./RecipeCard";
 import styles from "./DiscoveryMealGrid.module.css";
