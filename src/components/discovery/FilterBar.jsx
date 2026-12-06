@@ -1,4 +1,3 @@
-// src/components/discovery/FilterBar.jsx
 import { useState, useRef, useLayoutEffect } from "react";
 import { useCategories } from "../../hooks/discovery/useCategories";
 import styles from "./FilterBar.module.css"
