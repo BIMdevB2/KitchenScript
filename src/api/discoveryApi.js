@@ -1,11 +1,7 @@
-// api/discoveryAPI.js
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
 const DESCRIPTION_MAX_LENGTH = 120;
 
-/* ------------------------------------------------------------------ */
-/* Requête générique                                                   */
-/* ------------------------------------------------------------------ */
-
+// global API request
 async function request(endpoint) {
   const response = await fetch(`${BASE_URL}/${endpoint}`);
 
@@ -16,11 +12,8 @@ async function request(endpoint) {
   return response.json();
 }
 
-/* ------------------------------------------------------------------ */
-/* Catégories                                                          */
-/* ------------------------------------------------------------------ */
-
 // Catégorie pour les boutons de filtre : { id, name }
+// raw = réponse de categories.php (categorie complète)
 function mapCategory(raw) {
   return {
     id: raw.idCategory,
@@ -28,15 +21,11 @@ function mapCategory(raw) {
   };
 }
 
-// Liste des catégories (Beef, Dessert, Seafood...)
+// Liste des catégories
 export async function getCategories() {
   const data = await request("categories.php");
   return (data.categories ?? []).map(mapCategory);
 }
-
-/* ------------------------------------------------------------------ */
-/* Cartes de recettes                                                  */
-/* ------------------------------------------------------------------ */
 
 // Coupe un texte à une longueur max, sans casser un mot
 function truncate(text, maxLength) {
@@ -62,10 +51,6 @@ async function getMealCardById(id) {
   const data = await request(`lookup.php?i=${encodeURIComponent(id)}`);
   return data.meals?.[0] ? mapMealCard(data.meals[0]) : null;
 }
-
-/* ------------------------------------------------------------------ */
-/* Filtre par catégorie                                                */
-/* ------------------------------------------------------------------ */
 
 // Cartes d'une catégorie (limitées à `limit` recettes)
 export async function getMealCardsByCategory(category, limit = 8) {
