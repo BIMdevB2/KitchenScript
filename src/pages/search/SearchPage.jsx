@@ -3,6 +3,7 @@ import { useRecipeSearch } from "../../hooks/search/useRecipeSearch.js"
 import SearchHeader from "../../components/search/SearchHeader.jsx"
 import SearchFilters from "../../components/search/SearchFilters.jsx"
 import SearchResults from "../../components/search/SearchResults.jsx"
+import styles from "./SearchPage.module.css"
 
 function SearchPage() {
     const { categories } = useCategories()
@@ -20,7 +21,7 @@ function SearchPage() {
     } = useRecipeSearch()
 
     return (
-        <section>
+        <section className={styles.page}>
             <SearchHeader />
             <SearchFilters
                 categories={categories}
@@ -37,7 +38,9 @@ function SearchPage() {
                 moreError={moreError}
                 onShowMore={showMore}
             />
-            <p>You've reached the end. Your next favorite is up there.</p>
+            <p className={`${styles.footer} text-center text-uppercase mt-5 mb-0`}>
+                You've reached the end. Your next favorite is up there.
+            </p>
         </section>
     )
 }
