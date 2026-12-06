@@ -1,4 +1,4 @@
-import styles from './HeroSection.module.css';
+import styles from '../../assets/css/discovery/HeroSection.module.css';
 
 function HeroSection() {
     return(

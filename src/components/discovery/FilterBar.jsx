@@ -1,6 +1,6 @@
 import { useState, useRef, useLayoutEffect } from "react";
 import { useCategories } from "../../hooks/discovery/useCategories";
-import styles from "./FilterBar.module.css"
+import styles from "../../assets/css/discovery/FilterBar.module.css"
 
 function FilterBar({ selectedCategory, onSelectCategory }) {
     const { categories, loading, error } = useCategories();

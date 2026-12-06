@@ -3,7 +3,7 @@ import { useState } from "react";
 import HeroSection from "../../components/discovery/HeroSection.jsx";
 import FilterBar from "../../components/discovery/FilterBar.jsx";
 import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx";
-import styles from "./HomePage.module.css"
+import styles from "../../assets/css/discovery/HomePage.module.css"
 
 function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState("");

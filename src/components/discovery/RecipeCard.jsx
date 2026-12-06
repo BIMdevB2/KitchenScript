@@ -1,6 +1,6 @@
 // src/components/discovery/RecipeCard.jsx
 import { useState } from "react";
-import styles from "./RecipeCard.module.css";
+import styles from "../../assets/css/discovery/RecipeCard.module.css";
 
 function RecipeCard({ meal, onSelectMeal }) {
   const [liked, setLiked] = useState(false);

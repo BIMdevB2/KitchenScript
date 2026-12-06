@@ -1,6 +1,6 @@
 import { useDiscoveryMeals } from "../../hooks/discovery/useDicoveryMeals";
 import RecipeCard from "./RecipeCard";
-import styles from "./DiscoveryMealGrid.module.css";
+import styles from "../../assets/css/discovery/DiscoveryMealGrid.module.css";
 
 function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
   const { meals, loading, error } = useDiscoveryMeals(selectedCategory, limit);
