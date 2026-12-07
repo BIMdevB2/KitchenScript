@@ -7,7 +7,7 @@ KitchenScript is a React frontend application for discovering, searching, creati
 The application is organized by **layer**: pages, components, hooks, and API modules are grouped in their own top-level folders.
 Within each layer, domain subfolders keep related code easy to find. Truly cross-cutting elements are placed in `shared/`.
 
-The backend and database are not available yet. 
+The backend and database are not available yet.
 API modules are the boundary between the frontend and its data sources. They can use mock data while the backend is unavailable and be connected to the REST API when it is ready.
 This document describes the frontend structure and the integration boundary for that future backend; the REST API, services, and database are not part of the current application.
 
@@ -148,35 +148,35 @@ to `main` and pull requests targeting `main`.
 
 The `src/app/` folder contains the global application assembly.
 
-| Element | Responsibility |
-|---|---|
-| `main.jsx` | Vite entry point and React mounting |
-| `App.jsx` | Composes providers and the router |
-| `router.jsx` | Declares application routes |
+| Element           | Responsibility                                  |
+| ----------------- | ----------------------------------------------- |
+| `main.jsx`      | Vite entry point and React mounting             |
+| `App.jsx`       | Composes providers and the router               |
+| `router.jsx`    | Declares application routes                     |
 | `providers.jsx` | Global providers: theme, session, queries, etc. |
-| `src/layouts/` | Public, authenticated, and admin layouts |
+| `src/layouts/`  | Public, authenticated, and admin layouts        |
 
 ### Routes
 
-| Route | Page | Access |
-|---|---|---|
-| `/` | `HomePage` | Public |
-| `/register` | `RegisterPage` | Public |
-| `/login` | `LoginPage` | Public |
-| `/recipes` | `RecipeListPage` | Public |
-| `/recipes/:recipeId` | `RecipeDetailPage` | Public |
-| `/recipes/new` | `RecipeCreatePage` | Authenticated |
-| `/recipes/:recipeId/edit` | `RecipeEditPage` | Author or admin |
-| `/my-recipes` | `MyRecipesPage` | Authenticated |
-| `/search` | `SearchPage` | Public |
-| `/recipes/:recipeId/cook` | `CookingPage` | Public |
-| `/favorites` | `FavoritesPage` | Authenticated |
-| `/categories` | `CategoriesPage` | Public |
-| `/profile` | `ProfilePage` | Authenticated |
-| `/admin` | `AdminDashboardPage` | Admin |
-| `/admin/users` | `AdminUsersPage` | Admin |
-| `/admin/recipes` | `AdminRecipesPage` | Admin |
-| `/admin/categories` | `AdminCategoriesPage` | Admin |
+| Route                       | Page                    | Access          |
+| --------------------------- | ----------------------- | --------------- |
+| `/`                       | `HomePage`            | Public          |
+| `/register`               | `RegisterPage`        | Public          |
+| `/login`                  | `LoginPage`           | Public          |
+| `/recipes`                | `RecipeListPage`      | Public          |
+| `/recipes/:recipeId`      | `RecipeDetailPage`    | Public          |
+| `/recipes/new`            | `RecipeCreatePage`    | Authenticated   |
+| `/recipes/:recipeId/edit` | `RecipeEditPage`      | Author or admin |
+| `/my-recipes`             | `MyRecipesPage`       | Authenticated   |
+| `/search`                 | `SearchPage`          | Public          |
+| `/recipes/:recipeId/cook` | `CookingPage`         | Public          |
+| `/favorites`              | `FavoritesPage`       | Authenticated   |
+| `/categories`             | `CategoriesPage`      | Public          |
+| `/profile`                | `ProfilePage`         | Authenticated   |
+| `/admin`                  | `AdminDashboardPage`  | Admin           |
+| `/admin/users`            | `AdminUsersPage`      | Admin           |
+| `/admin/recipes`          | `AdminRecipesPage`    | Admin           |
+| `/admin/categories`       | `AdminCategoriesPage` | Admin           |
 
 Routes are declared in `app/router.jsx`. Protected routes use `AuthGuard` or `AdminRoute` to verify the user’s session and role.
 
@@ -184,17 +184,17 @@ Routes are declared in `app/router.jsx`. Protected routes use `AuthGuard` or `Ad
 
 Domain areas are represented consistently across `components/`, `pages/`, `hooks/`, and `api/`. A domain folder contains only files for that layer.
 
-| Domain | Responsibility |
-|---|---|
-| `auth` | Registration, login, logout, session, and route guards |
-| `discovery` | Home page, featured recipes, and suggestions |
-| `recipes` | Recipe list, detail, creation, editing, and management |
-| `search` | Search by title, ingredients, categories, and filters |
-| `cooking` | Cooking mode, steps, timers, and portion adjustment |
-| `favorites` | Adding, removing, and viewing favorites |
-| `categories` | Browsing categories and administrative management |
-| `profile` | User profile and dietary preferences |
-| `admin` | Dashboard, moderation, users, and categories |
+| Domain         | Responsibility                                         |
+| -------------- | ------------------------------------------------------ |
+| `auth`       | Registration, login, logout, session, and route guards |
+| `discovery`  | Home page, featured recipes, and suggestions           |
+| `recipes`    | Recipe list, detail, creation, editing, and management |
+| `search`     | Search by title, ingredients, categories, and filters  |
+| `cooking`    | Cooking mode, steps, timers, and portion adjustment    |
+| `favorites`  | Adding, removing, and viewing favorites                |
+| `categories` | Browsing categories and administrative management      |
+| `profile`    | User profile and dietary preferences                   |
+| `admin`      | Dashboard, moderation, users, and categories           |
 
 ### Domain folders
 
@@ -212,12 +212,12 @@ src/
 
 The `src/shared/` folder contains only truly reusable code.
 
-| Folder | Content |
-|---|---|
-| `ui/` | `Button`, `Input`, `Select`, `Modal`, `Badge`, `Skeleton`, `EmptyState` |
-| `api/` | HTTP client and base configuration |
-| `hooks/` | Generic hooks: debounce, localStorage, media queries |
-| `styles/` | Design tokens and global styles |
+| Folder      | Content                                                                               |
+| ----------- | ------------------------------------------------------------------------------------- |
+| `ui/`     | `Button`, `Input`, `Select`, `Modal`, `Badge`, `Skeleton`, `EmptyState` |
+| `api/`    | HTTP client and base configuration                                                    |
+| `hooks/`  | Generic hooks: debounce, localStorage, media queries                                  |
+| `styles/` | Design tokens and global styles                                                       |
 
 `shared/` must not depend on domain-specific code or the application layer.
 
@@ -225,13 +225,13 @@ The `src/shared/` folder contains only truly reusable code.
 
 While the backend is unavailable, data comes from `src/mocks/`.
 
-| File | Mocked data |
-|---|---|
-| `users.js` | Accounts, roles, statuses, and profiles |
-| `recipes.js` | Recipes, statuses, times, servings, and images |
-| `ingredients.js` | Ingredients, quantities, units, and positions |
-| `categories.js` | Categories and slugs |
-| `favorites.js` | Favorites linked to a user and a recipe |
+| File               | Mocked data                                    |
+| ------------------ | ---------------------------------------------- |
+| `users.js`       | Accounts, roles, statuses, and profiles        |
+| `recipes.js`     | Recipes, statuses, times, servings, and images |
+| `ingredients.js` | Ingredients, quantities, units, and positions  |
+| `categories.js`  | Categories and slugs                           |
+| `favorites.js`   | Favorites linked to a user and a recipe        |
 
 Only `api/` files are allowed to import mocks.
 
@@ -241,27 +241,27 @@ When the backend becomes available, each domain API module that uses mocks will 
 
 API modules return plain JavaScript objects that follow the domain model.
 
-| Entity | Fields |
-|---|---|
-| `User` | `id`, `username`, `email`, `role`, `status`, `createdAt` |
-| `Recipe` | `id`, `authorId`, `title`, `description`, `prepTimeMinutes`, `cookTimeMinutes`, `servings`, `imageUrl`, `status`, `createdAt`, `updatedAt` |
-| `Ingredient` | `id`, `name` |
-| `IngredientLine` | `id`, `recipeId`, `ingredientId`, `quantity`, `unit`, `position` |
-| `Step` | `id`, `recipeId`, `position`, `instruction` |
-| `Category` | `id`, `name`, `slug` |
-| `Favorite` | `id`, `userId`, `recipeId`, `addedAt` |
+| Entity             | Fields                                                                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `User`           | `id`, `username`, `email`, `role`, `status`, `createdAt`                                                                                             |
+| `Recipe`         | `id`, `authorId`, `title`, `description`, `prepTimeMinutes`, `cookTimeMinutes`, `servings`, `imageUrl`, `status`, `createdAt`, `updatedAt` |
+| `Ingredient`     | `id`, `name`                                                                                                                                                 |
+| `IngredientLine` | `id`, `recipeId`, `ingredientId`, `quantity`, `unit`, `position`                                                                                     |
+| `Step`           | `id`, `recipeId`, `position`, `instruction`                                                                                                              |
+| `Category`       | `id`, `name`, `slug`                                                                                                                                       |
+| `Favorite`       | `id`, `userId`, `recipeId`, `addedAt`                                                                                                                    |
 
 ### Error handling
 
 The shared HTTP client normalizes API errors before they reach hooks and pages.
 
-| HTTP status | Frontend behavior |
-|---|---|
-| `400 Bad Request` | Display a validation or request error |
-| `401 Unauthorized` | Redirect the user to `/login` |
-| `403 Forbidden` | Display an access-denied message |
-| `404 Not Found` | Display a “not found” state |
-| `422 Unprocessable Content` | Display field-level validation errors |
+| HTTP status                   | Frontend behavior                                 |
+| ----------------------------- | ------------------------------------------------- |
+| `400 Bad Request`           | Display a validation or request error             |
+| `401 Unauthorized`          | Redirect the user to `/login`                   |
+| `403 Forbidden`             | Display an access-denied message                  |
+| `404 Not Found`             | Display a “not found” state                     |
+| `422 Unprocessable Content` | Display field-level validation errors             |
 | `500 Internal Server Error` | Display a generic error message and allow a retry |
 
 ### Rules
@@ -295,7 +295,7 @@ RecipeCreatePage
         → mocks/recipes.js
 ```
 
-The form first performs client-side validation for immediate feedback. Then, the hook calls the API to create the recipe. 
+The form first performs client-side validation for immediate feedback. Then, the hook calls the API to create the recipe.
 The API returns the created recipe and its status. When the backend is available, the frontend must handle the following errors.
 
 ### Error handling
@@ -323,14 +323,14 @@ The following rules must be respected in forms and frontend validation.
 
 ## Dependency rules
 
-| Layer | Can import | Must not import |
-|---|---|---|
-| `shared/` | Its own files and npm dependencies | Domain folders, `app/` |
-| `api/<domain>/` | Its domain data and `shared/api/` | Pages, components, hooks |
-| `hooks/<domain>/` | Its domain API and `shared/` | Pages and components |
-| `components/<domain>/` | Its domain components and `shared/ui/` | API modules |
-| `pages/<domain>/` | Its domain components/hooks and `shared/` | API modules and mocks |
-| `app/` | Pages, layouts, `context/`, and `shared/` | Domain components, hooks, and API modules directly |
+| Layer                    | Can import                                    | Must not import                                    |
+| ------------------------ | --------------------------------------------- | -------------------------------------------------- |
+| `shared/`              | Its own files and npm dependencies            | Domain folders, `app/`                           |
+| `api/<domain>/`        | Its domain data and `shared/api/`           | Pages, components, hooks                           |
+| `hooks/<domain>/`      | Its domain API and `shared/`                | Pages and components                               |
+| `components/<domain>/` | Its domain components and `shared/ui/`      | API modules                                        |
+| `pages/<domain>/`      | Its domain components/hooks and `shared/`   | API modules and mocks                              |
+| `app/`                 | Pages, layouts, `context/`, and `shared/` | Domain components, hooks, and API modules directly |
 
 ### Rules
 
