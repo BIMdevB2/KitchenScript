@@ -1,0 +1,13 @@
+.eyebrow {
+    font-family: var(--search-mono);
+    letter-spacing: 0.12em;
+    color: var(--search-green);
+}
+
+.title {
+    font-family: var(--search-serif);
+}
+
+.text {
+    color: var(--search-muted);
+}
