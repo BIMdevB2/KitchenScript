@@ -1,0 +1,41 @@
+button {
+    color: #4A2E1B;
+    background-color: #F5EFE6;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 13px;
+    width: fit-content;
+    height: fit-content;
+}
+
+.buttonsDiv {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 1rem;
+  position: relative;
+}
+
+.toggle {
+    background: transparent;
+    text-decoration: underline;
+    padding: 0 10px;
+}
+
+.collapsed {
+    padding-right: 110px;
+}
+
+.buttonsDiv div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 800px;
+}
+
+@media(max-width: 1200px) {
+    .buttonsDiv{
+        width: 100%;
+        margin-left: 0%;
+    }   
+}

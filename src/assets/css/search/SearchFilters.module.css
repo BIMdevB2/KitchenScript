@@ -1,0 +1,22 @@
+.filters {
+    background: var(--search-beige);
+}
+
+/* flex-basis 260px : le champ passe seul sur sa ligne quand la place manque */
+.field {
+    flex: 1 1 260px;
+}
+
+.icon {
+    color: var(--search-green);
+}
+
+.search {
+    background: var(--search-green);
+    color: #fff;
+}
+
+.reset {
+    background: var(--search-brown);
+    color: #fff;
+}

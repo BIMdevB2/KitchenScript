@@ -1,17 +1,23 @@
 import { render, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '../../../src/app/App.jsx'
+
+vi.mock('../../../src/api/discoveryApi.js', () => ({
+    getCategories: vi.fn().mockResolvedValue([]),
+    getMealCardsByCategory: vi.fn().mockResolvedValue([]),
+    getRandomMealCards: vi.fn().mockResolvedValue([]),
+}))
 
 describe('App', () => {
     it('renders the home route', () => {
-        const { getByRole } = render(
+        const { getByPlaceholderText } = render(
             <MemoryRouter initialEntries={['/']}>
                 <App />
             </MemoryRouter>,
         )
 
-        expect(getByRole('heading', { name: 'Accueil' })).toBeTruthy()
+        expect(getByPlaceholderText('What are you craving today ?')).toBeTruthy()
     })
 
     it('renders the shared header and footer', () => {
