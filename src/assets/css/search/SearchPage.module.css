@@ -1,0 +1,19 @@
+.page {
+    --search-beige: #f3ede3;
+    --search-green: #2d5a2d;
+    --search-brown: #4a2c1c;
+    --search-muted: #7a6f63;
+    --search-serif: "Fraunces", Georgia, serif;
+    --search-mono: "DM Mono", ui-monospace, monospace;
+
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: var(--search-brown);
+}
+
+.footer {
+    font-family: var(--search-mono);
+    letter-spacing: 0.08em;
+    color: var(--search-muted);
+}

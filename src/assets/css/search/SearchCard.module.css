@@ -1,0 +1,45 @@
+.card {
+    border: 1px solid #ece5d8;
+}
+
+.image {
+    aspect-ratio: 11 / 5;
+    object-fit: cover;
+}
+
+.title {
+    font-family: var(--search-serif);
+}
+
+.description {
+    color: var(--search-muted);
+}
+
+.action {
+    background: var(--search-green);
+    color: #fff;
+}
+
+/* Bootstrap change la couleur des liens au survol : on la garde blanche */
+.action:hover {
+    color: #fff;
+}
+
+.done,
+.heart {
+    background: #fff;
+    color: var(--search-green);
+}
+
+.done {
+    font-size: 12px;
+}
+
+.heart {
+    width: 32px;
+    height: 32px;
+}
+
+.checkHidden {
+    visibility: hidden;
+}
