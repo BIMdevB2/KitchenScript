@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router';
 
 import HomePage from '../pages/discovery/HomePage.jsx';
 import LoginPage from '../pages/auth/LoginPage.jsx';
-import RegisterPage from '../pages/auth/RegisterPage.jsx';
+import SignupPage from '../pages/auth/SignupPage.jsx';
 import RecipesPage from '../pages/recipes/RecipesPage.jsx';
 import CookingPage from '../pages/cooking/CookingPage.jsx';
 import CategoriesPage from '../pages/categories/CategoriesPage.jsx';
@@ -14,11 +14,12 @@ import NotFoundPage from '../pages/error/NotFoundPage.jsx';
 import ForbiddenPage from '../pages/error/ForbiddenPage.jsx';
 import ServerErrorPage from '../pages/error/ServerErrorPage.jsx';
 
+
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/signup" element={<SignupPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/recipes" element={<RecipesPage />} />
       <Route path="/search" element={<SearchPage />} />
