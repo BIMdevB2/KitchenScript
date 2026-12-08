@@ -16,7 +16,7 @@ function RecipeCard({ recipe }) {
                     </div>
                     <h2>{recipe.title}</h2>
                     {summary && <p>{summary}</p>}
-                    <span className="recipe-card__action">View recipe <span aria-hidden="true">→</span></span>
+                    <span className="recipe-card__action">View recipe</span>
                 </div>
         </Link>
         </article>
