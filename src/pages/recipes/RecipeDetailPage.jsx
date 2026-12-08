@@ -19,7 +19,7 @@ function RecipesDetailPage() {
     }
 
     if (!recipe) {
-        return <PageNotFound />
+        return <NotFoundPage />
     }
 
     return (
