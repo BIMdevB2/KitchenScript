@@ -5,6 +5,7 @@ import LoginPage from "../pages/auth/LoginPage.jsx";
 import SignupPage from "../pages/auth/SignupPage.jsx";
 import RecipesPage from "../pages/recipes/RecipesPage.jsx";
 import RecipeDetailPage from "../pages/recipes/RecipeDetailPage.jsx";
+import CookingPage from "../pages/cooking/CookingPage.jsx";
 import CategoriesPage from "../pages/categories/CategoriesPage.jsx";
 import SearchPage from "../pages/search/SearchPage.jsx";
 import FavoritesPage from "../pages/favorites/FavoritesPage.jsx";

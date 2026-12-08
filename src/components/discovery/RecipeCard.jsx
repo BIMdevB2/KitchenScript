@@ -1,15 +1,16 @@
-// src/components/discovery/RecipeCard.jsx
 import { Link } from "react-router";
-import { mockFavoriteIds } from "../../mocks/favorites.js";
+import { mockCookedIds, mockFavoriteIds } from "../../mocks/favorites.js";
 import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js";
 import styles from "../../assets/css/discovery/RecipeCard.module.css";
 
 function RecipeCard({ meal, onSelectMeal }) {
   const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds);
+  const [cookedIds] = useLocalStorage("cooked", mockCookedIds);
 
   if (!meal) return null;
 
   const liked = favoriteIds.includes(meal.id);
+  const isCooked = cookedIds.includes(meal.id);
 
   function handleToggleLike(e) {
     e.stopPropagation();
@@ -26,6 +27,7 @@ function RecipeCard({ meal, onSelectMeal }) {
     <article className={styles.card} onClick={() => onSelectMeal?.(meal.id)}>
       <div className={styles.imageWrap}>
         <img src={meal.image} alt={meal.name} />
+        {isCooked && <span className={styles.cookedBadge}>✓ Done</span>}
         <button
           type="button"
           className={styles.heart}
