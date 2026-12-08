@@ -1,0 +1,96 @@
+.page {
+    margin-block: -1.5rem;
+    padding-block: 16px 32px;
+    background: #fcfaf5;
+    color: #4a2e1b;
+}
+
+.container {
+    width: min(calc(100% - 64px), 1280px);
+    margin-inline: auto;
+}
+
+.heroSection {
+    margin-bottom: 14px;
+}
+
+.filterBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.filterBarText {
+    flex: 0 0 150px;
+}
+
+.filterBarText p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.recipesSection {
+    margin-top: 6px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.sectionHeader h2 {
+    margin: 0;
+    color: #4a2e1b;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.sectionHeader p {
+    margin: 3px 0 0;
+    color: #8a7f75;
+    font-size: 16px;
+}
+
+.sectionHeader .sectionNote {
+    margin: 0 0 2px;
+    color: #315d34;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.sectionNote span {
+    margin-left: 4px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(calc(100% - 32px), 1280px);
+    }
+
+    .filterBar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .filterBarText {
+        flex-basis: auto;
+    }
+
+    .sectionHeader {
+        align-items: flex-start;
+    }
+
+    .sectionHeader .sectionNote {
+        display: none;
+    }
+}

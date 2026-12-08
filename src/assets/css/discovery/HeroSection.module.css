@@ -1,0 +1,149 @@
+.heroBanner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    min-height: 172px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #193e24, #527343);
+    color: #fff;
+}
+
+.heroContent {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 20px;
+}
+
+.command {
+    margin: 0 0 10px;
+    color: #d7e2cf;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+}
+
+.heroContent h1 {
+    margin: 0;
+    color: #fffaf0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(32px, 4vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+}
+
+.description {
+    margin: 8px 0 12px;
+    color: #e2e8dd;
+    font-size: 16px;
+}
+
+.heroSearch {
+    display: flex;
+    width: 100%;
+    max-width: 530px;
+    min-height: 34px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 5px 4px 10px;
+    border-radius: 6px;
+    background: #fff;
+    color: #315d34;
+}
+
+.heroSearch:focus-within {
+    outline: 2px solid #d5dfcc;
+    outline-offset: 2px;
+}
+
+.heroInput {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #493426;
+    font-size: 16px;
+}
+
+.heroInput::placeholder {
+    color: #8a7f75;
+}
+
+.heroButton {
+    display: inline-flex;
+    min-height: 26px;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 5px;
+    background: #4a2e1b;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.heroButton:hover {
+    background: #3c2516;
+}
+
+.footnote {
+    margin: 9px 0 0;
+    color: #d7e2cf;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.footnote span {
+    margin-inline: 5px;
+}
+
+.heroImage {
+    position: relative;
+    min-height: 172px;
+    background: url("/img_heroSection_bg.jpg") center / cover no-repeat;
+}
+
+.imageCaption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 90%);
+    color: #4a2e1b;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.imageCaption span {
+    margin-left: 4px;
+}
+
+@media (max-width: 600px) {
+    .heroBanner {
+        grid-template-columns: 1fr;
+    }
+
+    .heroContent {
+        padding: 18px;
+    }
+
+    .heroContent h1 {
+        font-size: clamp(28px, 7vw, 36px);
+    }
+
+    .heroImage {
+        min-height: 140px;
+    }
+}
