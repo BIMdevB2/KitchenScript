@@ -1,4 +1,3 @@
-// src/pages/discovery/HomePage.jsx
 import { useState } from "react";
 import HeroSection from "../../components/discovery/HeroSection.jsx";
 import FilterBar from "../../components/discovery/FilterBar.jsx";
@@ -13,34 +12,36 @@ function HomePage() {
   }
 
   return (
-    <section>
-      <div className="container">
-        <div className={`${styles.HeroSection}`}>
-            <HeroSection />
+    <section className={styles.page}>
+      <div className={styles.container}>
+        <div className={styles.heroSection}>
+          <HeroSection />
         </div>
 
-        
-        <div className={`${styles.FilterBar}`}>
-            <div className={`${styles.FilterBarText}`}>
-                <div><p>A little of everything</p></div>
-                <div></div>
-            </div>
-            <FilterBar
+        <div className={styles.filterBar}>
+          <div className={styles.filterBarText}>
+            <p>A little of everything</p>
+          </div>
+          <FilterBar
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
-            />
+          />
         </div>
 
-        <p>
-          {selectedCategory
-            ? `Fresh from the kitchen — ${selectedCategory}`
-            : "Fresh from the kitchen"}
-        </p>
+        <section className={styles.recipesSection}>
+          <header className={styles.sectionHeader}>
+            <div>
+              <h2>Fresh from the kitchen</h2>
+              <p>
+                {selectedCategory
+                  ? `Fresh picks in ${selectedCategory}.`
+                  : "Seasonal favorites and weeknight keepers, all in one place."}
+              </p>
+            </div>
+          </header>
 
-        <DiscoveryMealGrid
-          selectedCategory={selectedCategory}
-          limit={6}
-        />
+          <DiscoveryMealGrid selectedCategory={selectedCategory} limit={6} />
+        </section>
       </div>
     </section>
   );

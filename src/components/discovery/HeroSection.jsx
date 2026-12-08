@@ -13,25 +13,36 @@ function HeroSection() {
     }
 
     return(
-        <div className={`row text-light text-start p-3 rounded-3 ${styles.heroBanner}`}>
-            <div className={`col-12 col-md-6`}>
-                <p>$ npm run cook --fresh</p>
-                <p>A little inspiration.</p>
-                <p>A lot of good food.</p>
-                <p>Your everyday recipe book, with a fresh perspective</p>
-                <form className={`w-100 rounded-3 ${styles.heroLeft}`} onSubmit={handleExplore}>
+        <div className={styles.heroBanner}>
+            <div className={styles.heroContent}>
+                <p className={styles.command}>$ npm run cook --fresh</p>
+                <h1>A little inspiration.<br />A lot of good food.</h1>
+                <p className={styles.description}>Your everyday recipe book, with a fresh perspective.</p>
+                <form className={styles.heroSearch} onSubmit={handleExplore}>
+                    <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     <input
                         type="search"
                         aria-label="What are you craving today?"
-                        className={`p-3 rounded-3 ${styles.heroInput}`}
+                        className={styles.heroInput}
                         placeholder="What are you craving today ?"
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                     />
-                    <button type="submit" className={`rounded-3 ${styles.heroButton}`}>Explore</button>
+                    <button type="submit" className={styles.heroButton}>
+                        Explore
+                    </button>
                 </form>
+                <p className={styles.footnote}>Seasonal recipes <span>/</span> everyday joy</p>
             </div>
-            <div className={`col-12 col-md-6 ${styles.heroRight}`}></div>
+            <div
+                className={styles.heroImage}
+                role="img"
+                aria-label="A freshly prepared meal on the table"
+            >
+                <span className={styles.imageCaption}>
+                    The Sunday table
+                </span>
+            </div>
         </div>
     );
 }
