@@ -1,7 +1,6 @@
 import RecipeCard from "../../components/recipes/RecipeCard"
 import { useRecipes } from "../../hooks/recipes/useRecipes"
 import ErrorAlert from "../../shared/ui/ErrorAlert.jsx"
-import { createApiError } from "../../api/errorsApi.js"
 
 function RecipesPage() {
 

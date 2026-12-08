@@ -5,7 +5,6 @@ import { useRecipe } from "../../hooks/recipes/useRecipe"
 import NotFoundPage from "../error/NotFoundPage.jsx";
 import { Link, useParams } from "react-router"
 import ErrorAlert from "../../shared/ui/ErrorAlert.jsx"
-import { createApiError } from "../../api/errorsApi.js"
 
 function RecipesDetailPage() {
 
