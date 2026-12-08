@@ -3,7 +3,7 @@ import ProfileHeader from "../../components/profile/ProfileHeader"
 import ProfileRecipeList from "../../components/profile/ProfileRecipeList"
 import useProfile from "../../hooks/profile/useProfile"
 import PageNotFound from "../error/PageNotFound"
-import { favoriteRecipes, cookingHistory } from "../../mocks/favorites"
+import { mockFavoriteIds, mockCookedIds } from "../../mocks/favorites"
 import { useParams } from "react-router"
 
 function ProfilePage() {
@@ -20,11 +20,11 @@ function ProfilePage() {
             <p className="profile-page__eyebrow">Your little corner of the kitchen</p>
             <ProfileHeader 
                 user={user} 
-                favoriteCount={favoriteRecipes.length} 
-                cookedCount={cookingHistory.length} 
+                favoriteCount={mockFavoriteIds.length} 
+                cookedCount={mockCookedIds.length} 
             />
-            <ProfileFavoriteRecipes recipes={favoriteRecipes} />
-            <ProfileRecipeList recipes={cookingHistory} />
+            <ProfileFavoriteRecipes recipes={mockFavoriteIds} />
+            <ProfileRecipeList recipes={mockCookedIds} />
         </section>
     )
 }

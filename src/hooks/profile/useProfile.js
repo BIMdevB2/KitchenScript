@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getProfileById } from "../../api/profileApi";
+import { getCurrentUser } from "../../api/authApi.js";
 
 export default function useProfile(id) {
 
@@ -8,20 +9,31 @@ export default function useProfile(id) {
     const [errors, setErrors] = useState(null)
 
     useEffect(() => {
+        let cancelled = false
+
         async function loadUser() {
             setLoading(true)
             setErrors(null)
             setUser(null)
             try {
-                setUser(await getProfileById(id)) 
+                const profile = id ? await getProfileById(id) : getCurrentUser()
+                if (!cancelled) {
+                    setUser(profile ? { ...profile, name: profile.name ?? profile.fullName } : null)
+                }
             } catch (error) {
-                setErrors(error.message)
+                if (!cancelled) {
+                    setErrors(error?.message || "Profile unavailable")
+                }
             } finally {
-                setLoading(false)
+                if (!cancelled) {
+                    setLoading(false)
+                }
             }
         }
-        if (id) {
-            loadUser()
+
+        loadUser()
+        return () => {
+            cancelled = true
         }
     }, [id])
 
