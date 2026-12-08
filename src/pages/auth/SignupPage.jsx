@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { signupUser } from "../../api/authApi.js";
-import logoIcon from "../../assets/image/Small-logo-without-bg.png";
+import logoIcon from "../../assets/Small-logo-without-bg.png";
 import "./AuthPage.css";
 
 const CUISINE_OPTIONS = [

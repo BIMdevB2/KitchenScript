@@ -37,13 +37,6 @@
     text-decoration: none;
 }
 
-.site-header__logo {
-    display: block;
-    width: auto;
-    height: 106px;
-    margin: -18px 0 -20px -22px;
-}
-
 .brand__icon {
     width: 38px;
     height: 38px;
@@ -277,11 +270,6 @@
         row-gap: 12px;
     }
 
-    .site-header__logo {
-        height: 76px;
-        margin: -8px 0 -8px -12px;
-    }
-
     .site-header__links {
         position: static;
         order: 1;
@@ -293,17 +281,6 @@
 
     .site-header__link {
         font-size: 13px;
-    }
-
-    .account-menu__name {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .account-menu__trigger {
-        max-width: 160px;
     }
 
     .site-footer__inner {
@@ -327,43 +304,6 @@
     }
 }
 
-@media (max-width: 393px) {
-    .site-header__inner {
-        width: min(100% - 24px, 1216px);
-        padding-block: 8px;
-        row-gap: 8px;
-    }
-
-    .site-header__logo {
-        height: 66px;
-        margin: -6px 0 -6px -8px;
-    }
-
-    .site-header__links {
-        gap: 8px;
-    }
-
-    .site-header__link {
-        font-size: 12px;
-    }
-
-    .account-menu__trigger {
-        min-width: 0;
-        gap: 6px;
-        padding: 4px 8px 4px 4px;
-        font-size: 11px;
-    }
-
-    .account-menu__avatar {
-        width: 26px;
-        height: 26px;
-    }
-
-    .account-menu__name {
-        max-width: 70px;
-    }
-}
-
 /*=== Recipes page CSS ===*/
 .recipes-page,
 .recipe-detail-page {
@@ -378,10 +318,6 @@
 
 .recipes-page__header {
     margin-bottom: 27px;
-}
-
-.recipes-page .recipes-eyebrow {
-    font-size: 16px;
 }
 
 .recipes-eyebrow {
@@ -410,7 +346,7 @@
 .recipes-page__header > p:last-child {
     margin: 8px 0 0;
     color: #8a7b6e;
-    font-size: 16px;
+    font-size: 13px;
 }
 
 .recipes-grid {
@@ -480,7 +416,7 @@
     border-radius: 20px;
     background: #f2f4eb;
     color: #587247;
-    font-size: 14px;
+    font-size: 9px;
     line-height: 1.2;
 }
 
@@ -495,7 +431,7 @@
     margin: 8px 0 4px;
     color: #493426;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -506,7 +442,7 @@
     overflow: hidden;
     margin: 0 0 12px;
     color: #8c8176;
-    font-size: 16px;
+    font-size: 10px;
     line-height: 1.5;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -523,7 +459,7 @@
     border-radius: 5px;
     background: #315d34;
     color: #fff;
-    font-size: 16px;
+    font-size: 10px;
     font-weight: 600;
     transition: background 150ms ease;
 }
@@ -539,7 +475,7 @@
     border-radius: 10px;
     background: #f5f1e9;
     color: #695b4d;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .recipes-status--error {

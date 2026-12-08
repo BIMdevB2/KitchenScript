@@ -41,12 +41,8 @@ function FilterBar({ selectedCategory, onSelectCategory }) {
             className={!expanded ? styles.collapsed : ""}
             style={!expanded && rowHeight ? { maxHeight: rowHeight, overflow: "hidden" } : undefined}
             >
-                <button
-                    type="button"
-                    onClick={() => onSelectCategory("")}
-                    aria-pressed={!selectedCategory}
-                >
-                    All recipes
+                <button type="button" onClick={() => onSelectCategory("")}>
+                    Toutes (aléatoire)
                 </button>
                 {categories.map((category) => (
                     <button
@@ -67,7 +63,7 @@ function FilterBar({ selectedCategory, onSelectCategory }) {
                     onClick={() => setExpanded((prev) => !prev)}
                     aria-expanded={expanded}
                     >
-                    {expanded ? "Less" : "More"}
+                    {expanded ? "Voir moins" : "Voir plus"}
                     </button>
                 )}
             </div>
