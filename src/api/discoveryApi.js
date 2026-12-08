@@ -35,7 +35,7 @@ function truncate(text, maxLength) {
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
 
-// Carte de recette : { id, name, description, image, category }
+// Carte de recette : { id, name, description, image }
 // raw = réponse de lookup.php (recette complète)
 function mapMealCard(raw) {
   return {
@@ -43,7 +43,6 @@ function mapMealCard(raw) {
     name: raw.strMeal,
     description: truncate(raw.strInstructions, DESCRIPTION_MAX_LENGTH),
     image: raw.strMealThumb,
-    category: raw.strCategory,
   };
 }
 
