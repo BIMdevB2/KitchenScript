@@ -1,4 +1,10 @@
+import { Navigate } from "react-router";
+
 function AdminPage() {
+    if (!localStorage.getItem("currentUser")) {
+        return <Navigate to="/403" replace />;
+    }
+
     return (
         <section>
             <h1>Administration</h1>

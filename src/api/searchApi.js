@@ -1,3 +1,4 @@
+import { createApiError } from "./errorsApi.js";
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
 const INSTRUCTIONS_MAX_LENGTH = 70;
 
@@ -7,7 +8,7 @@ async function request(endpoint) {
   const response = await fetch(`${BASE_URL}/${endpoint}`);
 
   if (!response.ok) {
-    throw new Error(`Erreur API TheMealDB (${response.status})`);
+    throw createApiError(response.status);
   }
 
   return response.json();
