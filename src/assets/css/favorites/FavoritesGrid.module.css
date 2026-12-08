@@ -1,0 +1,25 @@
+.title {
+    margin: 0 0 4px;
+    font-family: var(--fav-serif);
+}
+
+.subtitle {
+    margin: 0 0 20px;
+    color: var(--fav-muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+}
+
+.status {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--fav-muted);
+}
+
+.error {
+    color: #a33a2a;
+}

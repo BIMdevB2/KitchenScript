@@ -1,0 +1,47 @@
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px 24px;
+    margin-bottom: 28px;
+}
+
+.intro {
+    flex: 1 1 280px;
+}
+
+.eyebrow {
+    margin: 0;
+    font-family: var(--fav-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fav-green);
+}
+
+.title {
+    margin: 8px 0;
+    font-family: var(--fav-serif);
+}
+
+.text {
+    margin: 0;
+    color: var(--fav-muted);
+}
+
+.count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 18px 28px;
+    border-radius: 16px;
+    background: var(--fav-beige);
+}
+
+.countNumber {
+    font-family: var(--fav-serif);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--fav-green);
+}

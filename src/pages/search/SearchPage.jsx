@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router"
 import { useCategories } from "../../hooks/search/useCategories.js"
 import { useRecipeSearch } from "../../hooks/search/useRecipeSearch.js"
 import SearchHeader from "../../components/search/SearchHeader.jsx"
@@ -6,6 +7,8 @@ import SearchResults from "../../components/search/SearchResults.jsx"
 import styles from "../../assets/css/search/SearchPage.module.css"
 
 function SearchPage() {
+    const [searchParams] = useSearchParams()
+    const initialText = (searchParams.get("q") ?? "").trim()
     const { categories } = useCategories()
     const {
         meals,
@@ -18,13 +21,14 @@ function SearchPage() {
         search,
         reset,
         showMore,
-    } = useRecipeSearch()
+    } = useRecipeSearch(initialText)
 
     return (
         <section className={styles.page}>
             <SearchHeader />
             <SearchFilters
                 categories={categories}
+                initialText={initialText}
                 onSearch={search}
                 onReset={reset}
             />
