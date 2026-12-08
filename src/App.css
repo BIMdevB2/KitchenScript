@@ -866,7 +866,7 @@
     margin: 0;
     color: #597348;
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -901,7 +901,7 @@
 .profile-header__note {
     margin: 0;
     color: #8a7b6e;
-    font-size: 10px;
+    font-size: 16px;
 }
 
 .profile-header__note {
@@ -934,7 +934,7 @@
 
 .profile-header__stats dt {
     color: #8a7b6e;
-    font-size: 9px;
+    font-size: 14px;
 }
 
 /*=== Profile Favorite Recipe CSS ===*/
@@ -954,7 +954,7 @@
     margin: 0;
     color: #5a4030;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 400;
     line-height: 1.2;
 }
@@ -962,7 +962,7 @@
 .profile-section__heading p {
     margin: 2px 0 0;
     color: #8c8176;
-    font-size: 10px;
+    font-size: 16px;
 }
 
 .profile-section__view-all,
@@ -977,7 +977,7 @@
     background: #fff;
     color: #597348;
     font: inherit;
-    font-size: 10px;
+    font-size: 14px;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -1049,7 +1049,7 @@
     border-radius: 4px;
     background: #f2f4eb;
     color: #587247;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .profile-favorite-card__tags .profile-favorite-card__tag--secondary {
@@ -1062,7 +1062,7 @@
     margin: 8px 0 4px;
     color: #5a4030;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1071,7 +1071,8 @@
 .profile-favorite-card__content .card-text {
     margin: 0 0 10px;
     color: #8c8176;
-    font-size: 9px;
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .profile-favorite-card__link.btn {
@@ -1082,7 +1083,7 @@
     gap: 6px;
     margin-top: auto;
     border-radius: 5px;
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 600;
     --bs-btn-color: #fff;
     --bs-btn-bg: #315d34;
@@ -1141,7 +1142,7 @@
     margin: 0 0 4px;
     color: #5a4030;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1150,7 +1151,7 @@
 .profile-history__details p {
     margin: 0;
     color: #8c8176;
-    font-size: 8px;
+    font-size: 14px;
 }
 
 .profile-history__done {
@@ -1160,7 +1161,7 @@
     border-radius: 4px;
     background: #315d34;
     color: #fff;
-    font-size: 8px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -1171,7 +1172,7 @@
     border-radius: 5px;
     background: #faf8f4;
     color: #597348;
-    font-size: 9px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -1217,7 +1218,7 @@
     .profile-section__view-all {
         min-height: 30px;
         padding-inline: 8px;
-        font-size: 9px;
+        font-size: 14px;
     }
 
     .profile-history__item {
@@ -1247,6 +1248,6 @@
         grid-row: 2;
         justify-self: end;
         padding-inline: 7px;
-        font-size: 8px;
+        font-size: 12px;
     }
 }
