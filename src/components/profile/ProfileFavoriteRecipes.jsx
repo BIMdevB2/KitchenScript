@@ -17,7 +17,7 @@ function ProfileFavoriteRecipes({ recipes }) {
                 <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 profile-favorites-grid">
                     {recipes.map((recipe) => (
                         <div className="col" key={recipe.id}>
-                            <article className="card h-100 profile-favorite-card">
+                            <article className="card h-100 profile-favorite-card recipe-card-hover">
                                 <div className="profile-favorite-card__media">
                                     <img className="card-img-top" src={recipe.image} alt={recipe.title} />
                                     <span className="profile-favorite-card__heart" aria-hidden="true">♥</span>

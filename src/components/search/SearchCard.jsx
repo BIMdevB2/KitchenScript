@@ -24,7 +24,7 @@ function SearchCard({ meal }) {
     }
 
     return (
-        <article className={`${styles.card} position-relative d-flex flex-column overflow-hidden rounded-4 bg-white`}>
+        <article className={`${styles.card} recipe-card-hover position-relative d-flex flex-column overflow-hidden rounded-4 bg-white`}>
             <img
                 className={`${styles.image} d-block w-100`}
                 src={meal.image}

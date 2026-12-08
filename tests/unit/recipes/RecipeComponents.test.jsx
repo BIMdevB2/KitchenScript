@@ -26,6 +26,26 @@ describe('recipe components', () => {
         expect(screen.getByText('Indian')).toBeInTheDocument()
     })
 
+    it('saves and removes a recipe from favorites using its card button', () => {
+        localStorage.removeItem('favorites')
+
+        render(
+            <MemoryRouter>
+                <RecipeCard recipe={recipe} />
+            </MemoryRouter>,
+        )
+
+        fireEvent.click(screen.getByRole('button', { name: 'Add to favorites' }))
+        expect(JSON.parse(localStorage.getItem('favorites'))).toContain(recipe.id)
+        expect(screen.getByRole('button', { name: 'Remove from favorites' })).toHaveAttribute(
+            'aria-pressed',
+            'true',
+        )
+
+        fireEvent.click(screen.getByRole('button', { name: 'Remove from favorites' }))
+        expect(JSON.parse(localStorage.getItem('favorites'))).not.toContain(recipe.id)
+    })
+
     it('links discovery and search recipe actions to the detail page', () => {
         render(
             <MemoryRouter>

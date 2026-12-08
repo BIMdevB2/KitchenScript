@@ -9,7 +9,7 @@ function FavoriteCard({
     onToggleCooked,
 }) {
     return (
-        <article className={styles.card}>
+        <article className={`${styles.card} recipe-card-hover`}>
             <img className={styles.image} src={favorite.image} alt={favorite.title} loading="lazy" />
 
             <div className={styles.content}>

@@ -1,7 +1,19 @@
 import { Link } from "react-router"
+import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
 
 function RecipeCard({ recipe }) {
     const summary = recipe.instructions?.replace(/\s+/g, " ").trim()
+    const { favoriteIds, setFavoriteIds } = useUserRecipeIds()
+    const isFavorite = favoriteIds.some((id) => String(id) === String(recipe.id))
+
+    function handleToggleFavorite() {
+        const updatedFavoriteIds = isFavorite
+            ? favoriteIds.filter((id) => String(id) !== String(recipe.id))
+            : [...favoriteIds, recipe.id]
+
+        localStorage.setItem("favorites", JSON.stringify(updatedFavoriteIds))
+        setFavoriteIds(updatedFavoriteIds)
+    }
 
     return (
         <article className="recipe-card">
@@ -18,7 +30,19 @@ function RecipeCard({ recipe }) {
                     {summary && <p>{summary}</p>}
                     <span className="recipe-card__action">View recipe <span aria-hidden="true">→</span></span>
                 </div>
-        </Link>
+            </Link>
+            <button
+                className="recipe-card__favorite"
+                type="button"
+                aria-pressed={isFavorite}
+                aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                onClick={handleToggleFavorite}
+            >
+                <i
+                    className={`${isFavorite ? "fa-solid" : "fa-regular"} fa-heart`}
+                    aria-hidden="true"
+                ></i>
+            </button>
         </article>
     )
 }

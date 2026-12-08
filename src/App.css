@@ -360,6 +360,7 @@
 }
 
 .recipe-card {
+    position: relative;
     min-width: 0;
     overflow: hidden;
     border: 1px solid #eee9e2;
@@ -369,9 +370,49 @@
     transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
-.recipe-card:hover {
+.recipe-card-hover {
+    transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.recipe-card:hover,
+.recipe-card-hover:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgb(75 55 38 / 11%);
+}
+
+.recipe-card-hover img {
+    transition: transform 250ms ease;
+}
+
+.recipe-card-hover:hover img {
+    transform: scale(1.035);
+}
+
+.recipe-card__favorite {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #315d34;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgb(75 55 38 / 14%);
+}
+
+.recipe-card__favorite:hover {
+    background: #f0f2e9;
+}
+
+.recipe-card__favorite:focus-visible {
+    outline: 2px solid #718b60;
+    outline-offset: 3px;
 }
 
 .recipe-card__link {
@@ -997,12 +1038,6 @@
     border: 1px solid #eee9e2;
     border-radius: 11px;
     box-shadow: 0 2px 8px rgb(75 55 38 / 4%);
-    transition: box-shadow 180ms ease, transform 180ms ease;
-}
-
-.profile-favorite-card.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgb(75 55 38 / 10%);
 }
 
 .profile-favorite-card__media {

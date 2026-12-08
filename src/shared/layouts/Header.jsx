@@ -6,7 +6,7 @@ import fullLogo from "../../assets/Full-logo-without-bg.png";
 const navigationLinks = [
   { to: "/", label: "Home", end: true },
   { to: "/search", label: "Search" },
-  { to: "/recipes", label: "Recipe" },
+  { to: "/recipes", label: "Recipes" },
   { to: "/favorites", label: "Favorites" },
 ];
 
