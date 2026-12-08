@@ -59,9 +59,12 @@ function loadNextPage({ text, category }, cursor) {
     return category && !text ? loadCategoryPage(cursor) : loadInitialPage(cursor);
 }
 
-export function useRecipeSearch() {
+export function useRecipeSearch(initialText = "") {
     // Filtres appliqués au clic
-    const [filters, setFilters] = useState(NO_FILTERS);
+    const [filters, setFilters] = useState(() => ({
+        ...NO_FILTERS,
+        text: initialText.trim(),
+    }));
     const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
     // Pages ajoutées par "search more", rattachées aux filtres pour lesquels elles ont été chargées
