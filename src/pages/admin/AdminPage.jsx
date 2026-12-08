@@ -1,8 +1,8 @@
-import { Navigate } from "react-router";
+import ForbiddenPage from "../error/ForbiddenPage.jsx";
 
 function AdminPage() {
     if (!localStorage.getItem("currentUser")) {
-        return <Navigate to="/403" replace />;
+        return <ForbiddenPage />;
     }
 
     return (
@@ -13,4 +13,4 @@ function AdminPage() {
     )
 }
 
-export default AdminPage
+export default AdminPage;

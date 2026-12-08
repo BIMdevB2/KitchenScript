@@ -12,8 +12,6 @@ import FavoritesPage from '../pages/favorites/FavoritesPage.jsx';
 import ProfilePage from '../pages/profile/ProfilePage.jsx';
 import AdminPage from '../pages/admin/AdminPage.jsx';
 import NotFoundPage from '../pages/error/NotFoundPage.jsx';
-import ForbiddenPage from '../pages/error/ForbiddenPage.jsx';
-import ServerErrorPage from '../pages/error/ServerErrorPage.jsx';
 
 export default function AppRouter() {
   return (
@@ -29,8 +27,6 @@ export default function AppRouter() {
       <Route path="/favorites" element={<FavoritesPage />} />
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/admin" element={<AdminPage />} />
-      <Route path="/403" element={<ForbiddenPage />} />
-      <Route path="/500" element={<ServerErrorPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
