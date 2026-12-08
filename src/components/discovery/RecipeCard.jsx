@@ -1,11 +1,9 @@
 import { Link } from "react-router";
-import { mockCookedIds, mockFavoriteIds } from "../../mocks/favorites.js";
-import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js";
+import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js";
 import styles from "../../assets/css/discovery/RecipeCard.module.css";
 
 function RecipeCard({ meal, onSelectMeal }) {
-  const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds);
-  const [cookedIds] = useLocalStorage("cooked", mockCookedIds);
+  const { favoriteIds, setFavoriteIds, cookedIds } = useUserRecipeIds();
 
   if (!meal) return null;
 
