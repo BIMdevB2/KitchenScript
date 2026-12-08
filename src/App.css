@@ -320,6 +320,10 @@
     margin-bottom: 27px;
 }
 
+.recipes-page .recipes-eyebrow {
+    font-size: 16px;
+}
+
 .recipes-eyebrow {
     margin: 0 0 9px;
     color: #597348;
@@ -346,7 +350,7 @@
 .recipes-page__header > p:last-child {
     margin: 8px 0 0;
     color: #8a7b6e;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .recipes-grid {
@@ -416,7 +420,7 @@
     border-radius: 20px;
     background: #f2f4eb;
     color: #587247;
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.2;
 }
 
@@ -431,7 +435,7 @@
     margin: 8px 0 4px;
     color: #493426;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -442,7 +446,7 @@
     overflow: hidden;
     margin: 0 0 12px;
     color: #8c8176;
-    font-size: 10px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -459,7 +463,7 @@
     border-radius: 5px;
     background: #315d34;
     color: #fff;
-    font-size: 10px;
+    font-size: 16px;
     font-weight: 600;
     transition: background 150ms ease;
 }
@@ -475,7 +479,7 @@
     border-radius: 10px;
     background: #f5f1e9;
     color: #695b4d;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .recipes-status--error {

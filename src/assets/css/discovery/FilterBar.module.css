@@ -1,41 +1,44 @@
-button {
-    color: #4A2E1B;
-    background-color: #F5EFE6;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 13px;
+.buttonsDiv {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+}
+
+.buttonsDiv button {
     width: fit-content;
     height: fit-content;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 999px;
+    background: #f5efe6;
+    color: #4a2e1b;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
-.buttonsDiv {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-left: 1rem;
-  position: relative;
-}
-
-.toggle {
-    background: transparent;
-    text-decoration: underline;
-    padding: 0 10px;
-}
-
-.collapsed {
-    padding-right: 110px;
+.buttonsDiv button[aria-pressed="true"] {
+    background: #315d34;
+    color: #fff;
 }
 
 .buttonsDiv div {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    max-width: 800px;
+    max-width: 100%;
 }
 
-@media(max-width: 1200px) {
-    .buttonsDiv{
-        width: 100%;
-        margin-left: 0%;
-    }   
+.buttonsDiv .toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding-inline: 6px;
+    background: #fcfaf5;
+    color: #315d34;
+}
+
+.collapsed {
+    padding-right: 48px;
 }
