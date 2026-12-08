@@ -1,27 +1,33 @@
-function PreparationSteps({ instructions }) {
+function PreparationSteps({ instructions = "" }) {
     const steps = instructions
-        .split(/\r?\n+/)
-        .map((step) => step.trim())
+        .split(/\n\n+/)
+        .map((block) => block.replace(/\s+/g, " ").trim())
         .filter(Boolean)
+        .flatMap((block) => block
+            .split(/(?<=[.!?])\s+/)
+            .map((step) => step.trim())
+            .filter(Boolean))
 
     return (
-        <section className="recipe-method" aria-labelledby="recipe-method-heading">
-            <p className="recipes-eyebrow">The method</p>
-            <h2 id="recipe-method-heading">Let's make something good.</h2>
-            <ol className="recipe-steps">
-                {steps.map((step, index) => {
-                    const sentenceEnd = step.search(/[.!?](?:\s|$)/)
-                    const title = sentenceEnd < 0 ? step : step.slice(0, sentenceEnd + 1)
-                    const detail = step.slice(title.length).trim()
+        <section className="recipe-method">
+            <p className="recipes-eyebrow">Method</p>
+            <h2>Let&apos;s make something good.</h2>
+            {steps.length > 0 && (
+                <ol className="recipe-steps">
+                    {steps.map((step, index) => {
+                        const match = step.match(/^(.+?[.!?])\s*(.*)$/)
+                        const title = match?.[1] || step
+                        const detail = match?.[2] || ""
 
-                    return (
-                        <li key={`${index}-${step.slice(0, 24)}`}>
-                            <h3>{title}</h3>
-                            {detail && <p>{detail}</p>}
-                        </li>
-                    )
-                })}
-            </ol>
+                        return (
+                            <li key={`${step}-${index}`}>
+                                <h3>{title}</h3>
+                                {detail && <p>{detail}</p>}
+                            </li>
+                        )
+                    })}
+                </ol>
+            )}
         </section>
     )
 }

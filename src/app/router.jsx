@@ -4,7 +4,7 @@ import HomePage from "../pages/discovery/HomePage.jsx";
 import LoginPage from "../pages/auth/LoginPage.jsx";
 import SignupPage from "../pages/auth/SignupPage.jsx";
 import RecipesPage from "../pages/recipes/RecipesPage.jsx";
-import RecipeDetailPage from "../pages/recipes/RecipeDetailPage.jsx";
+import CookingPage from "../pages/cooking/CookingPage.jsx";
 import CategoriesPage from "../pages/categories/CategoriesPage.jsx";
 import SearchPage from "../pages/search/SearchPage.jsx";
 import FavoritesPage from "../pages/favorites/FavoritesPage.jsx";
@@ -20,7 +20,7 @@ export default function AppRouter() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/recipes" element={<RecipesPage />} />
       <Route path="/search" element={<SearchPage />} />
-      <Route path="/recipes/:recipeId" element={<RecipeDetailPage />} />
+      <Route path="/recipes/:recipeId/cook" element={<CookingPage />} />
       <Route path="/categories" element={<CategoriesPage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
       <Route path="/profile" element={<ProfilePage />} />
