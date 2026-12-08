@@ -6,7 +6,7 @@ import fullLogo from "../../assets/Full-logo-without-bg.png";
 const navigationLinks = [
   { to: "/", label: "Home", end: true },
   { to: "/search", label: "Search" },
-  { to: "/recipes", label: "Recipe" },
+  { to: "/recipes", label: "Recipes" },
   { to: "/favorites", label: "Favorites" },
 ];
 
@@ -40,25 +40,12 @@ function Header() {
 
   return (
     <nav className="site-header" aria-label="Header navigation">
-      <div
-        className="site-header__inner"
-        style={{
-          width: "100%",
-          maxWidth: "100%",
-          padding: "0 3rem",
-          boxSizing: "border-box",
-        }}
-      >
+      <div className="site-header__inner">
         <Link className="brand" to="/" aria-label="KitchenScript home">
           <img
+            className="brand__logo"
             src={fullLogo}
             alt="KitchenScript"
-            style={{
-              height: "106px",
-              width: "auto",
-              display: "block",
-              margin: "-18px 0 -20px -22px",
-            }}
           />
         </Link>
 

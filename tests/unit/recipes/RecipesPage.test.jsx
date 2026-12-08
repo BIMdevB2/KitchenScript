@@ -56,14 +56,14 @@ describe('RecipesPage', () => {
         renderPage()
 
         expect(screen.getByRole('heading', { name: 'Good food, shared often.' })).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: /Chicken Handi/ })).toHaveAttribute(
-            'href',
+        expect(screen.getAllByRole('link', { name: /Chicken Handi/ }).map((link) => link.getAttribute('href'))).toEqual([
             '/recipes/52795',
-        )
-        expect(screen.getByRole('link', { name: /Chicken Karaage/ })).toHaveAttribute(
-            'href',
+            '/recipes/52795',
+        ])
+        expect(screen.getAllByRole('link', { name: /Chicken Karaage/ }).map((link) => link.getAttribute('href'))).toEqual([
             '/recipes/52831',
-        )
+            '/recipes/52831',
+        ])
         expect(useRecipes).toHaveBeenCalledWith('chicken')
     })
 })

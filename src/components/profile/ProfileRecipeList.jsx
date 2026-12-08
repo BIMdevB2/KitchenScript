@@ -8,7 +8,6 @@ function ProfileRecipeList({ recipes }) {
                     <h2 id="profile-history-title">Your kitchen diary</h2>
                     <p>Cooked recipes history</p>
                 </div>
-                <span className="profile-history__filter">All activity <span aria-hidden="true">⌄</span></span>
             </div>
 
             {recipes.length === 0 ? (
@@ -23,7 +22,7 @@ function ProfileRecipeList({ recipes }) {
                                 <p>{recipe.note || recipe.instructions || "Marked as cooked"}</p>
                             </div>
                             {recipe.cooked && <span className="profile-history__done">✓ Done</span>}
-                            <Link className="profile-history__link" to={`/recipes/${recipe.id}`}>View Recipe <span aria-hidden="true">↗</span></Link>
+                            <Link className="profile-history__link" to={`/recipes/${recipe.id}`}>View Recipe</Link>
                         </li>
                     ))}
                 </ul>
