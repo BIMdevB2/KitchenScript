@@ -2,16 +2,17 @@
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 1px solid #E8E2D9;
-  border-radius: 14px;
+  border: 1px solid #e8e2d9;
+  border-radius: 9px;
   overflow: hidden;
+  min-width: 0;
   cursor: pointer;
 }
 
 .imageWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 2.05 / 1;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -27,10 +28,10 @@
 
 .heart {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 32px;
-  height: 32px;
+  top: 7px;
+  right: 7px;
+  width: 27px;
+  height: 27px;
   padding: 0;
   border-radius: 50%;
   background: #fff;
@@ -42,23 +43,36 @@
   cursor: pointer;
 }
 
+.cookedBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: #315d34;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 12px 12px;
+  gap: 5px;
+  padding: 8px;
   flex: 1;
 }
 
 .tags {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .tagCategory,
 .tagTime {
-  font-size: 11px;
-  padding: 3px 9px;
+  font-size: 12px;
+  padding: 3px 6px;
   border-radius: 999px;
 }
 
@@ -75,30 +89,43 @@
 .body h3 {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 20px;
   font-weight: 500;
   color: #4A2E1B;
+  line-height: 1.2;
 }
 
 .body p {
+  display: -webkit-box;
+  overflow: hidden;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 16px;
   color: #8A7F75;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
 }
 
 .cta {
   margin-top: auto;
   width: 100%;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 6px 8px;
+  border-radius: 5px;
   background: #2D5A2D;
   color: #fff;
-  font-size: 0.85rem;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  text-align: center;
 }
 
-.cta i {
-  font-size: 0.7rem;
-  margin-left: 4px;
+.cta:hover {
+  color: #fff;
+  background: #264b29;
+}
+
+.cta span {
+  margin-left: 3px;
 }
