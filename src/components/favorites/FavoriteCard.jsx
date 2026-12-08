@@ -21,7 +21,7 @@ function FavoriteCard({
                 {favorite.instructions && <p className={styles.description}>{favorite.instructions}</p>}
 
                 <Link className={styles.action} to={`/recipes/${favorite.id}`}>
-                    View recipe <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    View recipe
                 </Link>
             </div>
 

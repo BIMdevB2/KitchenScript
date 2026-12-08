@@ -1,15 +1,25 @@
 // src/components/discovery/RecipeCard.jsx
-import { useState } from "react";
+import { Link } from "react-router";
+import { mockFavoriteIds } from "../../mocks/favorites.js";
+import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js";
 import styles from "../../assets/css/discovery/RecipeCard.module.css";
 
 function RecipeCard({ meal, onSelectMeal }) {
-  const [liked, setLiked] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds);
 
   if (!meal) return null;
 
+  const liked = favoriteIds.includes(meal.id);
+
   function handleToggleLike(e) {
     e.stopPropagation();
-    setLiked((prev) => !prev);
+
+    const updatedFavoriteIds = liked
+      ? favoriteIds.filter((id) => id !== meal.id)
+      : [...favoriteIds, meal.id];
+
+    localStorage.setItem("favorites", JSON.stringify(updatedFavoriteIds));
+    setFavoriteIds(updatedFavoriteIds);
   }
 
   return (
@@ -34,9 +44,9 @@ function RecipeCard({ meal, onSelectMeal }) {
         </div>
         <h3>{meal.name}</h3>
         <p>{meal.description}</p>
-        <button type="button" className={styles.cta}>
-          View Recipe <i className="fa-solid fa-arrow-up-right-from-square"></i>
-        </button>
+        <Link to={`/recipes/${meal.id}`} className={styles.cta}>
+          View Recipe
+        </Link>
       </div>
     </article>
   );

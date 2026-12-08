@@ -1,9 +1,9 @@
 import { useState } from "react"
 import styles from "../../assets/css/search/SearchFilters.module.css"
 
-function SearchFilters({ categories, onSearch, onReset }) {
+function SearchFilters({ categories, onSearch, onReset, initialText = "" }) {
     // Valeurs en cours de saisien, non appliquée jusqu'au clic sur "Search recipes"
-    const [text, setText] = useState("")
+    const [text, setText] = useState(initialText)
     const [category, setCategory] = useState("")
 
     function handleSubmit(event) {

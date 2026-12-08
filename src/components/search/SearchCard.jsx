@@ -24,7 +24,7 @@ function SearchCard({ meal }) {
                     className={`${styles.action} mt-auto px-3 py-2 rounded-3 text-center text-decoration-none`}
                     to={`/recipes/${meal.id}`}
                 >
-                    View Recipe <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    View Recipe
                 </Link>
             </div>
 

@@ -1,6 +1,30 @@
 import { Link } from "react-router"
+import { mockCookedIds, mockFavoriteIds } from "../../mocks/favorites.js"
+import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js"
 
 function RecipeHeader({ recipe }) {
+    const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds)
+    const [cookedIds, setCookedIds] = useLocalStorage("cooked", mockCookedIds)
+    const isFavorite = favoriteIds.includes(recipe.id)
+    const isCooked = cookedIds.includes(recipe.id)
+
+    function handleAddFavorite() {
+        if (isFavorite) return
+
+        const updatedFavoriteIds = [...favoriteIds, recipe.id]
+        localStorage.setItem("favorites", JSON.stringify(updatedFavoriteIds))
+        setFavoriteIds(updatedFavoriteIds)
+    }
+
+    function handleToggleCooked() {
+        const updatedCookedIds = isCooked
+            ? cookedIds.filter((id) => id !== recipe.id)
+            : [...cookedIds, recipe.id]
+
+        localStorage.setItem("cooked", JSON.stringify(updatedCookedIds))
+        setCookedIds(updatedCookedIds)
+    }
+
     return (
         <header className="recipe-detail-hero">
             <div className="recipe-detail-hero__image-wrap">
@@ -22,22 +46,23 @@ function RecipeHeader({ recipe }) {
                     <Link
                         to="/favorites"
                         className="recipe-action-button recipe-action-button--favorite"
-                        type="button"
+                        onClick={handleAddFavorite}
                     >
-                        <span aria-hidden="true">♡</span>
-                        Add to Favorite
+                        <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
+                        {isFavorite ? "In Favorites" : "Add to Favorite"}
                     </Link>
                     <div className="recipe-cooked-action">
                         <button
-                            className="recipe-action-button recipe-action-button--cooked is-cooked"
+                            className={`recipe-action-button recipe-action-button--cooked${isCooked ? " is-cooked" : ""}`}
                             type="button"
-                            aria-pressed="true"
-                            disabled
+                            aria-pressed={isCooked}
+                            aria-label={isCooked ? "Mark as not cooked" : "Mark as cooked"}
+                            onClick={handleToggleCooked}
                         >
-                            <span aria-hidden="true">✓</span>
-                            Cooked
+                            <span aria-hidden="true">{isCooked ? "✓" : "+"}</span>
+                            {isCooked ? "Cooked" : "Mark as cooked"}
                         </button>
-                        <p>You cooked this. Make it again anytime.</p>
+                        {isCooked && <p>You cooked this. Make it again anytime.</p>}
                     </div>
                 </div>
             </div>
