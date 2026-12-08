@@ -22,7 +22,7 @@ function RecipeCard({ meal, onSelectMeal }) {
   }
 
   return (
-    <article className={styles.card} onClick={() => onSelectMeal?.(meal.id)}>
+    <article className={`${styles.card} recipe-card-hover`} onClick={() => onSelectMeal?.(meal.id)}>
       <div className={styles.imageWrap}>
         <img src={meal.image} alt={meal.name} />
         {isCooked && <span className={styles.cookedBadge}>✓ Done</span>}
