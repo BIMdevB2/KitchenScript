@@ -16,7 +16,7 @@ function NotFoundPage() {
       </p>
       <div className="error-page__actions">
         <Link to="/" className="error-page__btn error-page__btn--primary">
-          Back to Home <span aria-hidden="true">→</span>
+          Back to Home
         </Link>
       </div>
       <p className="error-page__footer-note">GOOD FOOD IS NEVER TOO FAR AWAY.</p>
