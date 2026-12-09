@@ -23,7 +23,7 @@ function ProfileRecipeList({ recipes }) {
                                 <p>{recipe.note || recipe.instructions || "Marked as cooked"}</p>
                             </div>
                             {recipe.cooked && <span className="profile-history__done">✓ Done</span>}
-                            <Link className="profile-history__link" to={`/recipes/${recipe.id}`}>View Recipe <span aria-hidden="true">↗</span></Link>
+                            <Link className="profile-history__link" to={`/recipes/${recipe.id}`}>View Recipe</Link>
                         </li>
                     ))}
                 </ul>

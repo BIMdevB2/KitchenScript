@@ -29,7 +29,7 @@ function ProfileFavoriteRecipes({ recipes }) {
                                     </div>
                                     <h3 className="card-title">{recipe.title}</h3>
                                     {recipe.instructions && <p className="card-text">{recipe.instructions}</p>}
-                                    <Link className="btn btn-success profile-favorite-card__link" to={`/recipes/${recipe.id}`}>View Recipe <span aria-hidden="true">↗</span></Link>
+                                    <Link className="btn btn-success profile-favorite-card__link" to={`/recipes/${recipe.id}`}>View Recipe</Link>
                                 </div>
                             </article>
                         </div>
