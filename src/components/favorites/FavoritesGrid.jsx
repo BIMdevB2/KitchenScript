@@ -16,7 +16,8 @@ function FavoritesGrid({
     }
 
     if (error) {
-        return <p className={`${styles.status} ${styles.error}`} role="alert">{error}</p>
+        const message = typeof error === "string" ? error : error.message;
+        return <p className={`${styles.status} ${styles.error}`} role="alert">{message}</p>
     }
 
     if (favorites.length === 0) {
