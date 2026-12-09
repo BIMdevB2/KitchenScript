@@ -271,7 +271,7 @@
     }
 
     .site-header__inner .brand img {
-        width: 140px !important;
+        width: 185px !important;
         max-width: 100%;
         height: auto !important;
         margin: 0 !important;
@@ -326,6 +326,20 @@
         flex-direction: column;
         gap: 8px;
         margin-top: 24px;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header__inner {
+        padding-inline: 8px !important;
+    }
+
+    .account-menu {
+        flex-basis: 104px;
+    }
+
+    .account-menu__trigger {
+        width: 104px;
     }
 }
 
