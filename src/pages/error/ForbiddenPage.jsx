@@ -16,10 +16,10 @@ function ForbiddenPage() {
       </p>
       <div className="error-page__actions">
         <Link to="/login" className="error-page__btn error-page__btn--primary">
-          Log in <span aria-hidden="true">→</span>
+          Log in
         </Link>
         <Link to="/" className="error-page__btn error-page__btn--secondary">
-          Back to Home <span aria-hidden="true">→</span>
+          Back to Home
         </Link>
       </div>
       <p className="error-page__footer-note">RESTRICTED AREA — AUTHORIZED CHEFS ONLY.</p>
