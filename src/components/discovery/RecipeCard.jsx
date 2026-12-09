@@ -1,9 +1,11 @@
 import { Link } from "react-router";
 import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js";
+import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js";
 import styles from "../../assets/css/discovery/RecipeCard.module.css";
 
 function RecipeCard({ meal, onSelectMeal }) {
   const { favoriteIds, setFavoriteIds, cookedIds } = useUserRecipeIds();
+  const requireLogin = useRequireLogin();
 
   if (!meal) return null;
 
@@ -12,6 +14,7 @@ function RecipeCard({ meal, onSelectMeal }) {
 
   function handleToggleLike(e) {
     e.stopPropagation();
+    if (!liked && !requireLogin()) return;
 
     const updatedFavoriteIds = liked
       ? favoriteIds.filter((id) => id !== meal.id)

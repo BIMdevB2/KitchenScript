@@ -271,7 +271,7 @@
     }
 
     .site-header__inner .brand img {
-        width: 150px !important;
+        width: 140px !important;
         max-width: 100%;
         height: auto !important;
         margin: 0 !important;
@@ -907,6 +907,31 @@
     .recipe-detail-content {
         gap: 25px;
         margin-top: 22px;
+    }
+}
+
+@media (max-width: 393px) {
+    body {
+        min-width: 0;
+    }
+
+    .recipe-detail-hero__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .recipe-detail-hero__actions > .recipe-action-button,
+    .recipe-cooked-action,
+    .recipe-cooked-action .recipe-action-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .recipe-detail-hero__actions > .recipe-action-button,
+    .recipe-cooked-action .recipe-action-button {
+        padding-inline: 8px;
+        font-size: 12px;
     }
 }
 

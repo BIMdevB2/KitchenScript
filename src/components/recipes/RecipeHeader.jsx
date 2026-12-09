@@ -1,13 +1,19 @@
 import { Link } from "react-router"
 import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
+import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js"
 
 function RecipeHeader({ recipe }) {
     const { favoriteIds, setFavoriteIds, cookedIds, setCookedIds } = useUserRecipeIds()
+    const requireLogin = useRequireLogin()
     const isFavorite = favoriteIds.includes(recipe.id)
     const isCooked = cookedIds.includes(recipe.id)
 
-    function handleAddFavorite() {
+    function handleAddFavorite(event) {
         if (isFavorite) return
+        if (!requireLogin()) {
+            event.preventDefault()
+            return
+        }
 
         const updatedFavoriteIds = [...favoriteIds, recipe.id]
         localStorage.setItem("favorites", JSON.stringify(updatedFavoriteIds))
@@ -15,6 +21,8 @@ function RecipeHeader({ recipe }) {
     }
 
     function handleToggleCooked() {
+        if (!isCooked && !requireLogin()) return
+
         const updatedCookedIds = isCooked
             ? cookedIds.filter((id) => id !== recipe.id)
             : [...cookedIds, recipe.id]

@@ -1,23 +1,20 @@
 import { Link } from "react-router"
 import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
+import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js"
 import styles from "../../assets/css/search/SearchCard.module.css"
 
 function SearchCard({ meal }) {
-    const { favoriteIds, setFavoriteIds, cookedIds, setCookedIds } = useUserRecipeIds()
+    const { favoriteIds, setFavoriteIds } = useUserRecipeIds()
+    const requireLogin = useRequireLogin()
     const isFavorite = favoriteIds.includes(meal.id)
-    const isCooked = cookedIds.includes(meal.id)
 
     function toggleId(ids, id) {
         return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]
     }
 
-    function handleToggleCooked() {
-        const updatedCookedIds = toggleId(cookedIds, meal.id)
-        localStorage.setItem("cooked", JSON.stringify(updatedCookedIds))
-        setCookedIds(updatedCookedIds)
-    }
-
     function handleToggleFavorite() {
+        if (!isFavorite && !requireLogin()) return
+
         const updatedFavoriteIds = toggleId(favoriteIds, meal.id)
         localStorage.setItem("favorites", JSON.stringify(updatedFavoriteIds))
         setFavoriteIds(updatedFavoriteIds)
@@ -43,20 +40,6 @@ function SearchCard({ meal }) {
                     View Recipe
                 </Link>
             </div>
-
-            <button
-                className={`${styles.done} position-absolute top-0 start-0 m-2 px-3 py-1 border-0 rounded-pill d-inline-flex align-items-center gap-1`}
-                type="button"
-                aria-pressed={isCooked}
-                aria-label={isCooked ? "Mark as not done" : "Mark as done"}
-                onClick={handleToggleCooked}
-            >
-                <i
-                    className={`fa-solid fa-check ${isCooked ? "" : styles.checkHidden}`}
-                    aria-hidden="true"
-                ></i>
-                Done
-            </button>
 
             <button
                 className={`${styles.heart} position-absolute top-0 end-0 m-2 p-0 border-0 rounded-circle d-flex align-items-center justify-content-center`}
