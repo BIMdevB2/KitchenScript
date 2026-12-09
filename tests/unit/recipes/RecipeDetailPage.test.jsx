@@ -50,7 +50,7 @@ describe('RecipeDetailPage', () => {
 
         renderPage()
 
-        expect(screen.getByRole('heading', { name: 'Page introuvable' })).toBeInTheDocument()
+        expect(screen.getByRole('heading', { name: 'This recipe flew out of the kitchen!' })).toBeInTheDocument()
     })
 
     it('renders the recipe and its ingredients and method', () => {

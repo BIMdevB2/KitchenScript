@@ -1,4 +1,10 @@
+import ForbiddenPage from "../error/ForbiddenPage.jsx";
+
 function AdminPage() {
+    if (!localStorage.getItem("currentUser")) {
+        return <ForbiddenPage />;
+    }
+
     return (
         <section>
             <h1>Administration</h1>
@@ -7,4 +13,4 @@ function AdminPage() {
     )
 }
 
-export default AdminPage
+export default AdminPage;

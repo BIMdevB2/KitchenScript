@@ -2,8 +2,9 @@ import RecipeHeader from "../../components/recipes/RecipeHeader"
 import IngredientList from "../../components/recipes/IngredientList"
 import PreparationSteps from "../../components/recipes/PreparationSteps"
 import { useRecipe } from "../../hooks/recipes/useRecipe"
-import PageNotFound from "../error/PageNotFound"
+import NotFoundPage from "../error/NotFoundPage.jsx";
 import { Link, useParams } from "react-router"
+import ErrorAlert from "../../shared/ui/ErrorAlert.jsx"
 
 function RecipesDetailPage() {
 
@@ -15,11 +16,11 @@ function RecipesDetailPage() {
     }
 
     if (errors) {
-        return <p className="recipes-status recipes-status--error" role="alert">{errors}</p>
+        return <ErrorAlert error={typeof errors === "string" ? { status: 500, message: errors } : errors} />
     }
 
     if (!recipe) {
-        return <PageNotFound />
+        return <NotFoundPage />
     }
 
     return (

@@ -1,10 +1,11 @@
-const BASE_URL = 'https://www.themealdb.com/api/json/v1/1'
+import { createApiError } from "./errorsApi.js";
+const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
 
 async function fetchMeals(url) {
     const response = await fetch(`${url}`)
 
     if (!response.ok) {
-        throw new Error("Recipe unavailable")
+        throw createApiError(response.status, "Recipe unavailable");
     }
 
     return response.json()

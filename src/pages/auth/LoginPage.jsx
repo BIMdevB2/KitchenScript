@@ -3,6 +3,9 @@ import { Link, useNavigate } from "react-router";
 import { loginUser } from "../../api/authApi.js";
 import logoIcon from "../../assets/Small-logo-without-bg.png";
 import "./AuthPage.css";
+import ErrorAlert from "../../shared/ui/ErrorAlert.jsx";
+import { createApiError, ERROR_STATUS } from "../../api/errorsApi.js";
+
 
 function LoginPage() {
   const navigate = useNavigate();
@@ -10,19 +13,19 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setError(null);
     setIsLoading(true);
 
     try {
       await loginUser(email, password);
       navigate("/");
     } catch (err) {
-      setError(err.message);
+      setError(err);
     } finally {
       setIsLoading(false);
     }
@@ -103,10 +106,8 @@ function LoginPage() {
             </p>
           </div>
 
-          {error && (
-            <p className="auth-error" role="alert">
-              {error}
-            </p>
+          {error &&(
+            <ErrorAlert error={error} />
           )}
 
           <form className="auth-form" onSubmit={handleSubmit}>
@@ -200,7 +201,7 @@ function LoginPage() {
                 type="button"
                 className="auth-link"
                 onClick={() =>
-                  setError("Password reset is not available in this demo.")
+                  setError(createApiError(ERROR_STATUS.BAD_REQUEST, "Password reset is not available in this demo."))
                 }
               >
                 Forgot password?

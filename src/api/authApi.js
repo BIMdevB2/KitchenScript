@@ -1,4 +1,5 @@
 import { MOCK_USERS } from "../mocks/users.js";
+import { createApiError, ERROR_STATUS } from "./errorsApi.js";
 
 export async function loginUser(email, password) {
   const savedUsers = localStorage.getItem("users");
@@ -10,7 +11,7 @@ export async function loginUser(email, password) {
   );
 
   if (!user) {
-    throw new Error("Invalid email or password.");
+    throw createApiError(ERROR_STATUS.UNAUTHORIZED, "Invalid email or password.");
   }
 
   localStorage.setItem("currentUser", JSON.stringify(user));
@@ -24,7 +25,7 @@ export async function signupUser(newUserData) {
 
   const emailExists = users.find((u) => u.email.toLowerCase() === cleanEmail);
   if (emailExists) {
-    throw new Error("An account with this email already exists.");
+    throw createApiError(ERROR_STATUS.BAD_REQUEST, "An account with this email already exists.");
   }
 
   const newUser = {

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { signupUser } from "../../api/authApi.js";
 import logoIcon from "../../assets/Small-logo-without-bg.png";
 import "./AuthPage.css";
+import ErrorAlert from "../../shared/ui/ErrorAlert.jsx";
 
 const CUISINE_OPTIONS = [
   "Italian",
@@ -22,19 +23,19 @@ function SignupPage() {
   const [favoriteCuisine, setFavoriteCuisine] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
+    setError(null);
     setIsLoading(true);
 
     try {
       await signupUser({ fullName, email, favoriteCuisine, password });
       navigate("/");
     } catch (err) {
-      setError(err.message);
+      setError(err);
     } finally {
       setIsLoading(false);
     }
@@ -113,11 +114,7 @@ function SignupPage() {
             </p>
           </div>
 
-          {error && (
-            <p className="auth-error" role="alert">
-              {error}
-            </p>
-          )}
+          {error && <ErrorAlert error={error} />}
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="auth-field">
