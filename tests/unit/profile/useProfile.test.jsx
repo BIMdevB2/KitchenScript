@@ -62,4 +62,21 @@ describe("useProfile", () => {
         expect(result.current.user).toEqual({ id: 7, name: "Jane Doe" })
         expect(getCurrentUser).not.toHaveBeenCalled()
     })
+    
+    it("preserves structured 500 API errors when profile loading fails", async () => {
+        vi.mocked(getProfileById).mockRejectedValue({
+            status: 500,
+            message: "Server error",
+        })
+
+        const { result } = renderHook(() => useProfile("7"))
+
+        await waitFor(() => expect(result.current.loading).toBe(false))
+
+        expect(result.current.user).toBeNull()
+        expect(result.current.errors).toEqual({
+            status: 500,
+            message: "Server error",
+        })
+    })
 })
