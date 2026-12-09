@@ -4,7 +4,7 @@ export const contactEmail = "hello@kitchenscript.app";
 
 export function createContactMailto({ name, email, topic, message }) {
   const subject = `KitchenScript contact: ${topic}`;
-  const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
+  const body = [`Name: ${name}`, `Email: ${email}`, message].join("\n");
 
   return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -1,22 +1,15 @@
 import styles from "../../assets/css/discovery/ContactSection.module.css";
-import {
-  contactEmail,
-  useContactForm,
-} from "../../hooks/discovery/useContactForm.js";
+import { contactEmail, useContactForm } from "../../hooks/discovery/useContactForm.js";
 
 function ContactSection() {
   const handleSubmit = useContactForm();
 
   return (
-    <section
-      className={styles.section}
-      id="contact"
-      aria-labelledby="contact-title"
-    >
+    <section className={styles.section} id="contact" aria-labelledby="contact-title">
       <header className={styles.header}>
         <p className={styles.eyebrow}>Let's talk over something good</p>
         <h2 id="contact-title">Pull up a chair.</h2>
-        <p>Recipe questions, kitchen stories, or just a hello. We’re all ears.</p>
+        <p>Recipe questions, kitchen stories, or just a hello. We're all ears.</p>
       </header>
 
       <div className={styles.layout}>
@@ -54,30 +47,21 @@ function ContactSection() {
           <div className={styles.fieldGrid}>
             <label className={styles.field}>
               <span>Your name</span>
-              <input
-                autoComplete="name"
-                maxLength={100}
-                name="name"
-                placeholder="Alex Morgan"
-                required
+              <input autoComplete="name" maxLength={100} 
+                name="name" placeholder="Alex Morgan" required
               />
             </label>
 
             <label className={styles.field}>
               <span>Email address</span>
-              <input
-                autoComplete="email"
-                maxLength={254}
-                name="email"
-                placeholder="alex@example.com"
-                required
-                type="email"
+              <input type="email" autoComplete="email" maxLength={254}
+                name="email" placeholder="alex@example.com" required
               />
             </label>
           </div>
 
           <label className={styles.field}>
-            <span>What’s on your mind?</span>
+            <span>What's on your mind?</span>
             <select name="topic" defaultValue="General hello">
               <option>General hello</option>
               <option>Recipe question</option>
@@ -88,21 +72,13 @@ function ContactSection() {
 
           <label className={styles.field}>
             <span>Your message</span>
-            <textarea
-              maxLength={1000}
-              name="message"
-              placeholder="Tell us what’s cooking..."
-              required
-              rows={5}
+            <textarea rows={5} maxLength={1000} name="message"
+              placeholder="Tell us what's cooking..." required
             />
           </label>
 
           <button className={styles.submit} type="submit">
-            Open email app{" "}
-            <i
-              className="fa-solid fa-arrow-up-right-from-square"
-              aria-hidden="true"
-            ></i>
+            Send message
           </button>
         </form>
       </div>
