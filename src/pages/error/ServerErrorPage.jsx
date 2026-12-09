@@ -27,7 +27,7 @@ function ServerErrorPage() {
           Try again
         </button>
         <Link to="/" className="error-page__btn error-page__btn--secondary">
-          Back to Home <span aria-hidden="true">→</span>
+          Back to Home
         </Link>
       </div>
       <p className="error-page__footer-note">OUR CHEFS ARE ON IT — PLEASE STAND BY.</p>
