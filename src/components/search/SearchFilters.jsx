@@ -2,12 +2,18 @@ import { useState } from "react"
 import styles from "../../assets/css/search/SearchFilters.module.css"
 
 function SearchFilters({ categories, onSearch, onReset, initialText = "" }) {
-    // Valeurs en cours de saisien, non appliquée jusqu'au clic sur "Search recipes"
+    // Valeurs en cours de saisie, non appliquée jusqu'au clic sur "Search recipes"
     const [text, setText] = useState(initialText)
     const [category, setCategory] = useState("")
 
     function handleSubmit(event) {
         event.preventDefault()
+        onSearch(text, category)
+    }
+
+    function handleSearchText(event) {
+        event.preventDefault()
+        setText(event.target.value)
         onSearch(text, category)
     }
 
@@ -33,7 +39,7 @@ function SearchFilters({ categories, onSearch, onReset, initialText = "" }) {
                     aria-label="Search recipes"
                     placeholder="Search recipes, ingredients, or a little inspiration…"
                     value={text}
-                    onChange={(event) => setText(event.target.value)}
+                    onChange={handleSearchText}
                 />
             </div>
 
