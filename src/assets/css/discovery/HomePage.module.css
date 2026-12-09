@@ -1,41 +1,96 @@
-/*  HEROSECTION  */
+.page {
+    margin-block: -1.5rem;
+    padding-block: 16px 32px;
+    background: #fcfaf5;
+    color: #4a2e1b;
+}
 
-.HeroSection {
+.container {
+    width: min(calc(100% - 64px), 1280px);
+    margin-inline: auto;
+}
+
+.heroSection {
+    margin-bottom: 14px;
+}
+
+.filterBar {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
-/*  FILTERBAR  */
+.filterBarText {
+    flex: 0 0 150px;
+}
 
-.FilterBar {
+.filterBarText p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.recipesSection {
+    margin-top: 6px;
+}
+
+.sectionHeader {
     display: flex;
-    flex-wrap: wrap;
-    margin: 1rem 0rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
 }
 
-.FilterBarText p{
-    min-width: 162px;
-    height: fit-content;
+.sectionHeader h2 {
+    margin: 0;
+    color: #4a2e1b;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
 }
 
-@media (min-width: 1200px) {
-    .FilterBarText {
-        display: flex;
+.sectionHeader p {
+    margin: 3px 0 0;
+    color: #8a7f75;
+    font-size: 16px;
+}
+
+.sectionHeader .sectionNote {
+    margin: 0 0 2px;
+    color: #315d34;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.sectionNote span {
+    margin-left: 4px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: min(calc(100% - 32px), 1280px);
+    }
+
+    .filterBar {
+        align-items: flex-start;
         flex-direction: column;
-        max-width: 162px;
-        align-self: flex-start;
+        gap: 6px;
     }
 
-    .FilterBarText div {
-        flex: 1 1 0;
-        margin: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    .filterBarText {
+        flex-basis: auto;
     }
 
-    .FilterBarText div p {
-        margin: 0%;
-        padding: 10px 0;
+    .sectionHeader {
+        align-items: flex-start;
+    }
+
+    .sectionHeader .sectionNote {
+        display: none;
     }
 }

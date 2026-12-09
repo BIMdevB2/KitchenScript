@@ -1,7 +1,6 @@
 import { useState } from "react"
-import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js"
+import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
 import { useFavoriteMeals } from "../../hooks/favorites/useFavoriteMeals.js"
-import { mockFavoriteIds, mockCookedIds } from "../../mocks/favorites.js"
 import FavoritesHeader from "../../components/favorites/FavoritesHeader.jsx"
 import FavoritesTabs from "../../components/favorites/FavoritesTabs.jsx"
 import FavoritesGrid from "../../components/favorites/FavoritesGrid.jsx"
@@ -12,8 +11,7 @@ function toggleId(list, id) {
 }
 
 function FavoritesPage() {
-    const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds)
-    const [cookedIds, setCookedIds] = useLocalStorage("cooked", mockCookedIds)
+    const { favoriteIds, setFavoriteIds, cookedIds, setCookedIds } = useUserRecipeIds()
     const [activeTab, setActiveTab] = useState("all")
 
     // Listes figées à l'ouverture : une carte reste visible après un clic sur son cœur ou son "Done"

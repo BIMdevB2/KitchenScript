@@ -1,10 +1,8 @@
 import { Link } from "react-router"
-import { mockCookedIds, mockFavoriteIds } from "../../mocks/favorites.js"
-import { useLocalStorage } from "../../shared/hooks/useLocalStorage.js"
+import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
 
 function RecipeHeader({ recipe }) {
-    const [favoriteIds, setFavoriteIds] = useLocalStorage("favorites", mockFavoriteIds)
-    const [cookedIds, setCookedIds] = useLocalStorage("cooked", mockCookedIds)
+    const { favoriteIds, setFavoriteIds, cookedIds, setCookedIds } = useUserRecipeIds()
     const isFavorite = favoriteIds.includes(recipe.id)
     const isCooked = cookedIds.includes(recipe.id)
 

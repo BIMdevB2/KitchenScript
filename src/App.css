@@ -320,6 +320,10 @@
     margin-bottom: 27px;
 }
 
+.recipes-page .recipes-eyebrow {
+    font-size: 16px;
+}
+
 .recipes-eyebrow {
     margin: 0 0 9px;
     color: #597348;
@@ -346,7 +350,7 @@
 .recipes-page__header > p:last-child {
     margin: 8px 0 0;
     color: #8a7b6e;
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .recipes-grid {
@@ -356,6 +360,7 @@
 }
 
 .recipe-card {
+    position: relative;
     min-width: 0;
     overflow: hidden;
     border: 1px solid #eee9e2;
@@ -365,9 +370,49 @@
     transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
-.recipe-card:hover {
+.recipe-card-hover {
+    transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.recipe-card:hover,
+.recipe-card-hover:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgb(75 55 38 / 11%);
+}
+
+.recipe-card-hover img {
+    transition: transform 250ms ease;
+}
+
+.recipe-card-hover:hover img {
+    transform: scale(1.035);
+}
+
+.recipe-card__favorite {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #315d34;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgb(75 55 38 / 14%);
+}
+
+.recipe-card__favorite:hover {
+    background: #f0f2e9;
+}
+
+.recipe-card__favorite:focus-visible {
+    outline: 2px solid #718b60;
+    outline-offset: 3px;
 }
 
 .recipe-card__link {
@@ -416,7 +461,7 @@
     border-radius: 20px;
     background: #f2f4eb;
     color: #587247;
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.2;
 }
 
@@ -431,7 +476,7 @@
     margin: 8px 0 4px;
     color: #493426;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -442,7 +487,7 @@
     overflow: hidden;
     margin: 0 0 12px;
     color: #8c8176;
-    font-size: 10px;
+    font-size: 16px;
     line-height: 1.5;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -459,7 +504,7 @@
     border-radius: 5px;
     background: #315d34;
     color: #fff;
-    font-size: 10px;
+    font-size: 16px;
     font-weight: 600;
     transition: background 150ms ease;
 }
@@ -475,7 +520,7 @@
     border-radius: 10px;
     background: #f5f1e9;
     color: #695b4d;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .recipes-status--error {
@@ -846,5 +891,398 @@
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/*=== Profile page CSS ===*/
+.profile-page {
+    width: min(100% - 48px, 1180px);
+    margin-inline: auto;
+    padding-block: 14px 64px;
+    color: #4a3528;
+}
+
+.profile-page__eyebrow,
+.profile-header__eyebrow {
+    margin: 0;
+    color: #597348;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.profile-page__eyebrow {
+    margin-bottom: 20px;
+}
+
+/*=== Profile Header CSS ===*/
+.profile-header {
+    display: flex;
+    min-height: 145px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 30px;
+    border-radius: 12px;
+    background: #f5f0e8;
+}
+
+.profile-header__intro h1 {
+    margin: 8px 0 5px;
+    color: #493426;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 400;
+    letter-spacing: -0.7px;
+}
+
+.profile-header__email,
+.profile-header__note {
+    margin: 0;
+    color: #8a7b6e;
+    font-size: 16px;
+}
+
+.profile-header__note {
+    margin-top: 8px;
+    color: #597348;
+}
+
+.profile-header__stats {
+    display: flex;
+    margin: 0;
+}
+
+.profile-header__stats div {
+    min-width: 90px;
+    padding-inline: 18px;
+    text-align: center;
+}
+
+.profile-header__stats div + div {
+    border-left: 1px solid #e8dfd3;
+}
+
+.profile-header__stats dd {
+    margin: 0 0 4px;
+    color: #597348;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.profile-header__stats dt {
+    color: #8a7b6e;
+    font-size: 14px;
+}
+
+/*=== Profile Favorite Recipe CSS ===*/
+.profile-section {
+    margin-top: 28px;
+}
+
+.profile-section__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.profile-section__heading h2 {
+    margin: 0;
+    color: #5a4030;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.profile-section__heading p {
+    margin: 2px 0 0;
+    color: #8c8176;
+    font-size: 16px;
+}
+
+.profile-section__view-all,
+.profile-history__filter {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    color: #597348;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.profile-section__view-all:hover,
+.profile-history__link:hover {
+    background: #f0f2e9;
+}
+
+.profile-favorites-grid {
+    --bs-gutter-x: 16px;
+    margin-inline: 0;
+}
+
+.profile-favorite-card.card {
+    overflow: hidden;
+    border: 1px solid #eee9e2;
+    border-radius: 11px;
+    box-shadow: 0 2px 8px rgb(75 55 38 / 4%);
+}
+
+.profile-favorite-card__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.75;
+    background: #f2ece3;
+}
+
+.profile-favorite-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-favorite-card__heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #315d34;
+    font-size: 16px;
+}
+
+.profile-favorite-card__content {
+    min-height: 148px;
+    padding: 11px;
+}
+
+.profile-favorite-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.profile-favorite-card__tags .profile-favorite-card__tag {
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #f2f4eb;
+    color: #587247;
+    font-size: 12px;
+}
+
+.profile-favorite-card__tags .profile-favorite-card__tag--secondary {
+    background: #f5f0e8;
+    color: #83745f;
+}
+
+.profile-favorite-card .card-title {
+    overflow: hidden;
+    margin: 8px 0 4px;
+    color: #5a4030;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-favorite-card__content .card-text {
+    margin: 0 0 10px;
+    color: #8c8176;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.profile-favorite-card__link.btn {
+    display: flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #315d34;
+    --bs-btn-border-color: #315d34;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #264b29;
+    --bs-btn-hover-border-color: #264b29;
+}
+
+.profile-favorite-card__link.btn:focus-visible {
+    outline: 2px solid #718b60;
+    outline-offset: 3px;
+}
+
+/*=== Profile Cooked Recipes History CSS ===*/
+.profile-history {
+    margin-top: 20px;
+}
+
+.profile-history__list {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 11px;
+    background: #fff;
+    list-style: none;
+}
+
+.profile-history__item {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto auto;
+    min-height: 68px;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 4px;
+}
+
+.profile-history__image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 54px;
+    height: 48px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.profile-history__details {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.profile-history__details h3 {
+    overflow: hidden;
+    margin: 0 0 4px;
+    color: #5a4030;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-history__details p {
+    margin: 0;
+    color: #8c8176;
+    font-size: 14px;
+}
+
+.profile-history__done {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: #315d34;
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.profile-history__link {
+    grid-column: 4;
+    grid-row: 1;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: #faf8f4;
+    color: #597348;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.profile-section__view-all:focus-visible,
+.profile-favorite-card__link:focus-visible,
+.profile-history__link:focus-visible {
+    outline: 2px solid #718b60;
+    outline-offset: 3px;
+}
+
+/*=== Responsive for Profile page ===*/
+@media (max-width: 600px) {
+    .profile-page {
+        width: min(100% - 32px, 1180px);
+        padding-block: 8px 44px;
+    }
+
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .profile-header__stats {
+        align-self: flex-end;
+    }
+
+    .profile-header__stats div {
+        min-width: 78px;
+        padding-inline: 12px;
+    }
+
+}
+
+@media (max-width: 420px) {
+    .profile-section__heading h2 {
+        font-size: 20px;
+    }
+
+    .profile-section__view-all {
+        min-height: 30px;
+        padding-inline: 8px;
+        font-size: 14px;
+    }
+
+    .profile-history__item {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .profile-history__image {
+        grid-row: 1 / 3;
+        width: 44px;
+        height: 44px;
+    }
+
+    .profile-history__details {
+        grid-column: 2 / 4;
+        grid-row: 1;
+    }
+
+    .profile-history__done {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .profile-history__link {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
+        padding-inline: 7px;
+        font-size: 12px;
     }
 }
