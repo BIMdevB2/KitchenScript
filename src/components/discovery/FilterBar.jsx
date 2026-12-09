@@ -28,10 +28,10 @@ function FilterBar({ selectedCategory, onSelectCategory }) {
     }, [categories, loading, error]);
 
     if (loading) {
-        return <p>Chargement des catégories…</p>;
+        return <p>Categories are charging ...</p>;
     }
     if (error) {
-        return <p>Erreur : {error}</p>;
+        return <p>Error : {error}</p>;
     }
 
     return (
