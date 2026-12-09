@@ -16,7 +16,8 @@ function SearchResults({
     }
 
     if (error) {
-        return <p className={`${styles.error} text-center py-5 mb-0`} role="alert">{error}</p>
+        const message = typeof error === "string" ? error : error.message;
+        return <p className={`${styles.error} text-center py-5 mb-0`} role="alert">{message}</p>
     }
 
     if (meals.length === 0) {

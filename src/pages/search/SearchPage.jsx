@@ -4,12 +4,13 @@ import { useRecipeSearch } from "../../hooks/search/useRecipeSearch.js"
 import SearchHeader from "../../components/search/SearchHeader.jsx"
 import SearchFilters from "../../components/search/SearchFilters.jsx"
 import SearchResults from "../../components/search/SearchResults.jsx"
+import ServerErrorPage from "../error/ServerErrorPage.jsx"
 import styles from "../../assets/css/search/SearchPage.module.css"
 
 function SearchPage() {
     const [searchParams] = useSearchParams()
     const initialText = (searchParams.get("q") ?? "").trim()
-    const { categories } = useCategories()
+    const { categories, error: categoriesError } = useCategories()
     const {
         meals,
         countLabel,
@@ -22,6 +23,10 @@ function SearchPage() {
         reset,
         showMore,
     } = useRecipeSearch(initialText)
+
+    if (error?.status >= 500 || categoriesError?.status >= 500) {
+        return <ServerErrorPage />
+    }
 
     return (
         <section className={styles.page}>
