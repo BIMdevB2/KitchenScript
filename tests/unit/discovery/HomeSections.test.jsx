@@ -25,7 +25,7 @@ describe("home page sections", () => {
       "href",
       "mailto:hello@kitchenscript.app",
     );
-    expect(screen.getByRole("button", { name: /Open email app/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Send message/ })).toBeInTheDocument();
   });
 
   it("creates an email draft with the visitor's contact details", () => {
