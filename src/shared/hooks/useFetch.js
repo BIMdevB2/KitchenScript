@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createApiError, ERROR_STATUS } from "../../api/errorsApi.js";
 
 export function useFetch(fetcher, deps = []) {
     const [data, setData] = useState([]);
@@ -19,7 +20,7 @@ export function useFetch(fetcher, deps = []) {
                 }
             } catch (err) {
                 if (!cancelled) {
-                    setError(err?.message || "Une erreur est survenue lors du chargement.");
+                    setError(err?.status ? err : createApiError(ERROR_STATUS.SERVER_ERROR));
                 }
             } finally {
                 if (!cancelled) {
