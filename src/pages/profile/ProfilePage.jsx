@@ -4,7 +4,7 @@ import ProfileRecipeList from "../../components/profile/ProfileRecipeList"
 import useProfile from "../../hooks/profile/useProfile"
 import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
 import { useFavoriteMeals } from "../../hooks/favorites/useFavoriteMeals.js"
-import PageNotFound from "../error/PageNotFound"
+import NotFoundPage from "../error/NotFoundPage"
 import { useParams } from "react-router"
 
 function ProfilePage() {
@@ -24,7 +24,7 @@ function ProfilePage() {
 
     if (loading) return <p role="alert">Loading . . .</p>
     if (errors) return <p role="status">Error: {errors}</p>
-    if (!user) return <PageNotFound />
+    if (!user) return <NotFoundPage />
 
     return (
         <section className="profile-page">

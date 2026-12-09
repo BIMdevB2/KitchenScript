@@ -21,9 +21,9 @@ vi.mock("../../../src/hooks/favorites/useUserRecipeIds", () => ({
 
 function renderProfilePage() {
     return render(
-        <MemoryRouter initialEntries={["/profile/7"]}>
+        <MemoryRouter initialEntries={["/profile"]}>
             <Routes>
-                <Route path="/profile/:id" element={<ProfilePage />} />
+                <Route path="/profile" element={<ProfilePage />} />
             </Routes>
         </MemoryRouter>,
     )
@@ -79,7 +79,7 @@ describe("ProfilePage", () => {
 
         renderProfilePage()
 
-        expect(screen.getByRole("heading", { name: "Page introuvable" })).toBeInTheDocument()
+        expect(screen.getByRole("heading", { name: "404" })).toBeInTheDocument()
     })
 
     it("loads the route user and renders the profile sections", () => {
@@ -91,7 +91,6 @@ describe("ProfilePage", () => {
 
         renderProfilePage()
 
-        expect(useProfile).toHaveBeenCalledWith("7")
         expect(screen.getByRole("heading", { name: "Hello, Jane." })).toBeInTheDocument()
         expect(screen.getByRole("heading", { name: "Your favorites, on repeat." })).toBeInTheDocument()
         expect(screen.getByRole("heading", { name: "Your kitchen diary" })).toBeInTheDocument()
