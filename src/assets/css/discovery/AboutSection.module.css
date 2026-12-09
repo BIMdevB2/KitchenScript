@@ -1,0 +1,115 @@
+.section {
+    margin-top: clamp(56px, 8vw, 96px);
+    scroll-margin-top: 24px;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+}
+
+.copy {
+    max-width: 560px;
+}
+
+.eyebrow {
+    margin: 0 0 16px;
+    color: #315d34;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.copy h2 {
+    margin: 0;
+    color: #4a2e1b;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+}
+
+.copy .tagline {
+    margin: 18px 0 28px;
+    color: #315d34;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.copy > p:not(.eyebrow, .tagline) {
+    margin: 0 0 18px;
+    color: #82776e;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.2;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.principles {
+    margin-top: clamp(36px, 6vw, 64px);
+}
+
+.principleGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.principle {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 10px;
+    background: #f3ede3;
+}
+
+.number {
+    color: #315d34;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+}
+
+.principle h3 {
+    margin: 18px 0 10px;
+    color: #4a2e1b;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.principle p {
+    margin: 0;
+    color: #82776e;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .image {
+        aspect-ratio: 1.45;
+    }
+
+    .principleGrid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 12px;
+    }
+
+    .principle {
+        padding: 18px;
+    }
+}

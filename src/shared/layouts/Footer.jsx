@@ -11,8 +11,8 @@ function Footer() {
                         <p>Good food. A little curiosity. Your next favorite.</p>
                     </div>
                     <nav className="site-footer__links" aria-label="Footer navigation">
-                        <Link to="#about">About</Link>
-                        <a href="mailto:hello@kitchenscript.app">Contact</a>
+                        <Link to="/#about">About</Link>
+                        <Link to="/#contact">Contact</Link>
                         <a href="#privacy">Privacy</a>
                     </nav>
                 </div>

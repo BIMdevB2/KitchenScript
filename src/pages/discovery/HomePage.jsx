@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router";
 import HeroSection from "../../components/discovery/HeroSection.jsx";
 import FilterBar from "../../components/discovery/FilterBar.jsx";
 import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx";
-import styles from "../../assets/css/discovery/HomePage.module.css"
+import AboutSection from "../../components/discovery/AboutSection.jsx";
+import ContactSection from "../../components/discovery/ContactSection.jsx";
+import styles from "../../assets/css/discovery/HomePage.module.css";
 
 function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState("");
+  const location = useLocation();
+
+  useEffect(() => {
+    const sectionId = location.hash.slice(1);
+    if (!sectionId) return;
+
+    document.getElementById(sectionId)?.scrollIntoView();
+  }, [location.hash]);
 
   function handleSelectCategory(categoryName) {
     setSelectedCategory((prev) => (prev === categoryName ? "" : categoryName));
@@ -42,6 +53,9 @@ function HomePage() {
 
           <DiscoveryMealGrid selectedCategory={selectedCategory} limit={6} />
         </section>
+
+        <AboutSection />
+        <ContactSection />
       </div>
     </section>
   );
