@@ -1,12 +1,16 @@
 import { Link } from "react-router"
 import { useUserRecipeIds } from "../../hooks/favorites/useUserRecipeIds.js"
+import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js"
 
 function RecipeCard({ recipe }) {
     const summary = recipe.instructions?.replace(/\s+/g, " ").trim()
     const { favoriteIds, setFavoriteIds } = useUserRecipeIds()
+    const requireLogin = useRequireLogin()
     const isFavorite = favoriteIds.some((id) => String(id) === String(recipe.id))
 
     function handleToggleFavorite() {
+        if (!isFavorite && !requireLogin()) return
+
         const updatedFavoriteIds = isFavorite
             ? favoriteIds.filter((id) => String(id) !== String(recipe.id))
             : [...favoriteIds, recipe.id]
@@ -28,7 +32,7 @@ function RecipeCard({ recipe }) {
                     </div>
                     <h2>{recipe.title}</h2>
                     {summary && <p>{summary}</p>}
-                    <span className="recipe-card__action">View recipe <span aria-hidden="true">→</span></span>
+                    <span className="recipe-card__action">View recipe</span>
                 </div>
             </Link>
             <button

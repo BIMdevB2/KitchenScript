@@ -5,6 +5,7 @@ import FavoritesHeader from "../../components/favorites/FavoritesHeader.jsx"
 import FavoritesTabs from "../../components/favorites/FavoritesTabs.jsx"
 import FavoritesGrid from "../../components/favorites/FavoritesGrid.jsx"
 import styles from "../../assets/css/favorites/FavoritesPage.module.css"
+import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js"
 
 function toggleId(list, id) {
     return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]
@@ -12,6 +13,7 @@ function toggleId(list, id) {
 
 function FavoritesPage() {
     const { favoriteIds, setFavoriteIds, cookedIds, setCookedIds } = useUserRecipeIds()
+    const requireLogin = useRequireLogin()
     const [activeTab, setActiveTab] = useState("all")
 
     // Listes figées à l'ouverture : une carte reste visible après un clic sur son cœur ou son "Done"
@@ -23,6 +25,8 @@ function FavoritesPage() {
     )
 
     function toggleFavorite(id) {
+        if (!favoriteIds.includes(id) && !requireLogin()) return
+
         setFavoriteIds((previous) => toggleId(previous, id))
     }
 

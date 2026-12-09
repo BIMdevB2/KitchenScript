@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import IngredientList from '../../../src/components/recipes/IngredientList.jsx'
 import PreparationSteps from '../../../src/components/recipes/PreparationSteps.jsx'
@@ -28,6 +28,7 @@ describe('recipe components', () => {
 
     it('saves and removes a recipe from favorites using its card button', () => {
         localStorage.removeItem('favorites')
+        localStorage.setItem('currentUser', JSON.stringify({ fullName: 'Test User' }))
 
         render(
             <MemoryRouter>
@@ -65,6 +66,7 @@ describe('recipe components', () => {
 
     it('saves and removes discovery recipes from favorites', () => {
         localStorage.removeItem('favorites')
+        localStorage.setItem('currentUser', JSON.stringify({ fullName: 'Test User' }))
 
         render(
             <MemoryRouter>
@@ -102,6 +104,7 @@ describe('recipe components', () => {
 
     it('marks a recipe as cooked and allows undoing that state', () => {
         localStorage.removeItem('cooked')
+        localStorage.setItem('currentUser', JSON.stringify({ fullName: 'Test User' }))
 
         render(
             <MemoryRouter>
@@ -121,8 +124,27 @@ describe('recipe components', () => {
         expect(JSON.parse(localStorage.getItem('cooked'))).not.toContain(recipe.id)
     })
 
+    it('requires login before marking a recipe as cooked', () => {
+        localStorage.clear()
+
+        render(
+            <MemoryRouter initialEntries={['/recipes/52795']}>
+                <Routes>
+                    <Route path="/recipes/52795" element={<RecipeHeader recipe={recipe} />} />
+                    <Route path="/login" element={<p>Login required</p>} />
+                </Routes>
+            </MemoryRouter>,
+        )
+
+        fireEvent.click(screen.getByRole('button', { name: 'Mark as cooked' }))
+
+        expect(screen.getByText('Login required')).toBeInTheDocument()
+        expect(JSON.parse(localStorage.getItem('cooked'))).not.toContain(recipe.id)
+    })
+
     it('saves the recipe to favorites before opening the favorites page', () => {
         localStorage.removeItem('favorites')
+        localStorage.setItem('currentUser', JSON.stringify({ fullName: 'Test User' }))
 
         render(
             <MemoryRouter>
@@ -133,6 +155,59 @@ describe('recipe components', () => {
         fireEvent.click(screen.getByRole('link', { name: 'Add to Favorite' }))
 
         expect(JSON.parse(localStorage.getItem('favorites'))).toContain(recipe.id)
+    })
+
+    it.each([
+        [
+            'recipe card',
+            <RecipeCard recipe={recipe} />,
+            'Add to favorites',
+        ],
+        [
+            'discovery card',
+            <DiscoveryRecipeCard meal={{ id: '52795', name: 'Chicken Handi', image: '/chicken.jpg' }} />,
+            'Ajouter aux favoris',
+        ],
+        [
+            'search card',
+            <SearchCard meal={{ id: '52795', title: 'Chicken Handi', image: '/chicken.jpg' }} />,
+            'Add to favorites',
+        ],
+    ])('requires login to add a favorite from the %s', (_name, card, buttonLabel) => {
+        localStorage.clear()
+
+        render(
+            <MemoryRouter initialEntries={['/recipes']}>
+                <Routes>
+                    <Route path="/recipes" element={card} />
+                    <Route path="/login" element={<p>Login required</p>} />
+                </Routes>
+            </MemoryRouter>,
+        )
+
+        fireEvent.click(screen.getByRole('button', { name: buttonLabel }))
+
+        expect(screen.getByText('Login required')).toBeInTheDocument()
+        expect(JSON.parse(localStorage.getItem('favorites'))).not.toContain('52795')
+    })
+
+    it('requires login before adding a favorite from the recipe page', () => {
+        localStorage.clear()
+
+        render(
+            <MemoryRouter initialEntries={['/recipes/52795']}>
+                <Routes>
+                    <Route path="/recipes/52795" element={<RecipeHeader recipe={recipe} />} />
+                    <Route path="/login" element={<p>Login required</p>} />
+                    <Route path="/favorites" element={<p>Favorites</p>} />
+                </Routes>
+            </MemoryRouter>,
+        )
+
+        fireEvent.click(screen.getByRole('link', { name: 'Add to Favorite' }))
+
+        expect(screen.getByText('Login required')).toBeInTheDocument()
+        expect(JSON.parse(localStorage.getItem('favorites'))).not.toContain(recipe.id)
     })
 
     it('renders measured ingredients as labeled checkboxes', () => {
