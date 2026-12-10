@@ -3,8 +3,6 @@ import { useLocation } from "react-router";
 import HeroSection from "../../components/discovery/HeroSection.jsx";
 import FilterBar from "../../components/discovery/FilterBar.jsx";
 import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx";
-import AboutSection from "../../components/discovery/AboutSection.jsx";
-import ContactSection from "../../components/discovery/ContactSection.jsx";
 import styles from "../../assets/css/discovery/HomePage.module.css";
 
 function HomePage() {
