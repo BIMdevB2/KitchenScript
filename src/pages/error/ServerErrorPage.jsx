@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import './ErrorPage.css';
 
 function ServerErrorPage() {
@@ -26,9 +25,6 @@ function ServerErrorPage() {
         >
           Try again
         </button>
-        <Link to="/" className="error-page__btn error-page__btn--secondary">
-          Back to Home
-        </Link>
       </div>
       <p className="error-page__footer-note">OUR CHEFS ARE ON IT — PLEASE STAND BY.</p>
     </section>

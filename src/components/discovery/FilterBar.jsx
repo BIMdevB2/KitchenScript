@@ -1,13 +1,19 @@
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import { useCategories } from "../../hooks/discovery/useCategories";
-import styles from "../../assets/css/discovery/FilterBar.module.css"
+import styles from "../../assets/css/discovery/FilterBar.module.css";
 
-function FilterBar({ selectedCategory, onSelectCategory }) {
+function FilterBar({ selectedCategory, onSelectCategory, onServerError }) {
     const { categories, loading, error } = useCategories();
     const listRef = useRef(null);
     const [expanded, setExpanded] = useState(false);
     const [rowHeight, setRowHeight] = useState(0);
     const [hasOverflow, setHasOverflow] = useState(false);
+
+    useEffect(() => {
+        if (error?.status >= 500) {
+            onServerError?.();
+        }
+    }, [error, onServerError]);
 
     // Mesure la hauteur d'une ligne et vérifie s'il y a une 2e ligne
     useLayoutEffect(() => {
@@ -31,7 +37,8 @@ function FilterBar({ selectedCategory, onSelectCategory }) {
         return <p>Categories are charging ...</p>;
     }
     if (error) {
-        return <p>Error : {error}</p>;
+        if (error?.status >= 500) return null;
+        return <p>Erreur : {typeof error === "string" ? error : error.message}</p>;
     }
 
     return (

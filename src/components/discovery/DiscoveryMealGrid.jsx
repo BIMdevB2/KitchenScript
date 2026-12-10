@@ -1,17 +1,25 @@
+import { useEffect } from "react";
 import { useDiscoveryMeals } from "../../hooks/discovery/useDicoveryMeals";
 import RecipeCard from "./RecipeCard";
 import styles from "../../assets/css/discovery/DiscoveryMealGrid.module.css";
 
-function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
-    const { meals, loading, error } = useDiscoveryMeals(selectedCategory, limit);
+function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal, onServerError }) {
+  const { meals, loading, error } = useDiscoveryMeals(selectedCategory, limit);
 
-    if (loading) {
-        return <p>Recipes are being prepared . . .</p>;
+  useEffect(() => {
+    if (error?.status >= 500) {
+      onServerError?.();
     }
+  }, [error, onServerError]);
 
-    if (error) {
-        return <p>Error : {error}</p>;
-    }
+  if (loading) {
+    return <p>Chargement des recettes…</p>;
+  }
+
+  if (error) {
+    if (error?.status >= 500) return null;
+    return <p>Erreur : {typeof error === "string" ? error : error.message}</p>;
+  }
 
     if (meals.length === 0) {
         return <p>No recipes found</p>;

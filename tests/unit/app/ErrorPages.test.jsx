@@ -35,7 +35,7 @@ describe('Error pages', () => {
         expect(screen.getByRole('link', { name: /log in/i })).toBeTruthy()
     })
 
-    it('renders the 500 ServerErrorPage with retry action and home link', () => {
+    it('renders the 500 ServerErrorPage with retry action', () => {
         render(
             <MemoryRouter>
                 <ServerErrorPage />
@@ -45,7 +45,7 @@ describe('Error pages', () => {
         expect(screen.getByRole('heading', { level: 1, name: '500' })).toBeTruthy()
         expect(screen.getByRole('heading', { level: 2, name: /something burned in the kitchen/i })).toBeTruthy()
         expect(screen.getByRole('button', { name: /try again/i })).toBeTruthy()
-        expect(screen.getByRole('link', { name: /back to home/i })).toBeTruthy()
+        expect(screen.queryByRole('link', { name: /back to home/i })).toBeNull()
     })
 
     it('renders ErrorAlert with alert role and retry button for 500 errors', () => {

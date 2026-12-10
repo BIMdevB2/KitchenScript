@@ -6,6 +6,7 @@ import FavoritesTabs from "../../components/favorites/FavoritesTabs.jsx"
 import FavoritesGrid from "../../components/favorites/FavoritesGrid.jsx"
 import styles from "../../assets/css/favorites/FavoritesPage.module.css"
 import { useRequireLogin } from "../../hooks/auth/useRequireLogin.js"
+import ServerErrorPage from "../error/ServerErrorPage.jsx"
 
 function toggleId(list, id) {
     return list.includes(id) ? list.filter((item) => item !== id) : [...list, id]
@@ -23,6 +24,10 @@ function FavoritesPage() {
     const { meals, loading, error } = useFavoriteMeals(
         [...new Set([...initialFavoriteIds, ...initialCookedIds])]
     )
+
+    if (error?.status >= 500) {
+        return <ServerErrorPage />
+    }
 
     function toggleFavorite(id) {
         if (!favoriteIds.includes(id) && !requireLogin()) return

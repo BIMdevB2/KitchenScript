@@ -1,10 +1,16 @@
 // src/api/favoritesApi.js
-import { createApiError } from "./errorsApi.js";
+import { createApiError, ERROR_STATUS } from "./errorsApi.js";
 const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
 const INSTRUCTIONS_MAX_LENGTH = 120;
 
 async function request(endpoint) {
-  const response = await fetch(`${BASE_URL}/${endpoint}`);
+  let response;
+
+  try {
+    response = await fetch(`${BASE_URL}/${endpoint}`);
+  } catch {
+    throw createApiError(ERROR_STATUS.SERVER_ERROR);
+  }
 
   if (!response.ok) {
     throw createApiError(response.status);

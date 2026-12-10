@@ -14,8 +14,8 @@ export function useRecipes(query) {
             setRecipes(null)
             try {
                 setRecipes(await searchRecipes(query))
-            } catch (error) {
-                setErrors(error.message)
+           } catch (error) {
+                setErrors(error)
             } finally {
                 setLoading(false)
             }

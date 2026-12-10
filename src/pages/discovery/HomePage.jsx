@@ -6,9 +6,11 @@ import DiscoveryMealGrid from "../../components/discovery/DiscoveryMealGrid.jsx"
 import AboutSection from "../../components/discovery/AboutSection.jsx";
 import ContactSection from "../../components/discovery/ContactSection.jsx";
 import styles from "../../assets/css/discovery/HomePage.module.css";
+import ServerErrorPage from "../error/ServerErrorPage.jsx";
 
 function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [hasServerError, setHasServerError] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -17,6 +19,10 @@ function HomePage() {
 
     document.getElementById(sectionId)?.scrollIntoView();
   }, [location.hash]);
+
+  if (hasServerError) {
+    return <ServerErrorPage />;
+  }
 
   function handleSelectCategory(categoryName) {
     setSelectedCategory((prev) => (prev === categoryName ? "" : categoryName));
@@ -36,6 +42,7 @@ function HomePage() {
           <FilterBar
             selectedCategory={selectedCategory}
             onSelectCategory={handleSelectCategory}
+            onServerError={() => setHasServerError(true)}
           />
         </div>
 
@@ -51,7 +58,11 @@ function HomePage() {
             </div>
           </header>
 
-          <DiscoveryMealGrid selectedCategory={selectedCategory} limit={6} />
+          <DiscoveryMealGrid
+            selectedCategory={selectedCategory}
+            limit={6}
+            onServerError={() => setHasServerError(true)}
+          />
         </section>
 
         <AboutSection />

@@ -5,6 +5,7 @@ import { useRecipe } from "../../hooks/recipes/useRecipe"
 import NotFoundPage from "../error/NotFoundPage.jsx";
 import { Link, useParams } from "react-router"
 import ErrorAlert from "../../shared/ui/ErrorAlert.jsx"
+import ServerErrorPage from "../error/ServerErrorPage.jsx"
 
 function RecipesDetailPage() {
 
@@ -16,6 +17,9 @@ function RecipesDetailPage() {
     }
 
     if (errors) {
+        if (errors?.status >= 500) {
+            return <ServerErrorPage />
+        }
         return <ErrorAlert error={typeof errors === "string" ? { status: 500, message: errors } : errors} />
     }
 

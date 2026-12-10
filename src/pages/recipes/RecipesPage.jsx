@@ -1,6 +1,7 @@
 import RecipeCard from "../../components/recipes/RecipeCard"
 import { useRecipes } from "../../hooks/recipes/useRecipes"
 import ErrorAlert from "../../shared/ui/ErrorAlert.jsx"
+import ServerErrorPage from "../error/ServerErrorPage.jsx"
 
 function RecipesPage() {
 
@@ -11,6 +12,9 @@ function RecipesPage() {
     }
 
     if (errors) {
+        if (errors?.status >= 500) {
+            return <ServerErrorPage />
+        }
         return <ErrorAlert error={typeof errors === "string" ? { status: 500, message: errors } : errors} />
     }
 

@@ -16,7 +16,7 @@ export function useRecipe(id) {
                 const data = await getRecipeById(id)
                 setRecipe(data)
             } catch (error) {
-                setErrors(error.message)
+                setErrors(error)
             } finally {
                 setLoading(false)
             }

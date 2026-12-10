@@ -158,4 +158,35 @@ describe("ProfilePage", () => {
         expect(screen.queryByRole("heading", { name: "Recipe 104" })).not.toBeInTheDocument()
         expect(screen.getByText("04")).toBeInTheDocument()
     })
+
+    it("renders ServerErrorPage when profile loading fails with a 500 error", () => {
+        vi.mocked(useProfile).mockReturnValue({
+            loading: false,
+            user: null,
+            errors: { status: 500, message: "Server error" },
+        })
+
+        renderProfilePage()
+
+        expect(screen.getByRole("heading", { level: 1, name: "500" })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument()
+    })
+
+    it("renders ServerErrorPage when loading favorite or cooked recipes fails with a 500 error", () => {
+        vi.mocked(useProfile).mockReturnValue({
+            loading: false,
+            user,
+            errors: null,
+        })
+        vi.mocked(useFavoriteMeals).mockReturnValue({
+            meals: [],
+            loading: false,
+            error: { status: 500, message: "Server error" },
+        })
+
+        renderProfilePage()
+
+        expect(screen.getByRole("heading", { level: 1, name: "500" })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument()
+    })
 })
