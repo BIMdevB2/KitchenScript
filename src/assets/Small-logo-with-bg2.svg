@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <g transform="translate(100, 102) scale(1.06) translate(-102, -112)">
+    
+    <g transform="translate(88, 75) rotate(32)">
+      <path d="M -5 0 L 5 0 L 4 24 L -4 24 Z" fill="#825634" />
+      <ellipse cx="0" cy="-24" rx="13" ry="26" fill="#ffffff" stroke="#825634" stroke-width="5" />
+      <ellipse cx="0" cy="-24" rx="6.5" ry="26" fill="none" stroke="#825634" stroke-width="4" />
+      <line x1="0" y1="-50" x2="0" y2="2" stroke="#825634" stroke-width="4" />
+    </g>
+
+    
+    <g transform="translate(148, 35) rotate(-32)">
+      <path d="M -8 -24 C 2 -24, 2 -18, 2 -10 L 2 -4 C 2 -1, 6 0, 10 0 C 6 0, 2 1, 2 4 L 2 10 C 2 18, 2 24, -8 24" fill="none" stroke="#825634" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <path d="M 38 148 
+             C 8 142, 4 102, 26 86 
+             C 46 72, 74 78, 92 94 
+             C 112 76, 146 70, 168 86 
+             C 192 104, 186 144, 156 150 
+             L 156 192 
+             L 38 192 Z" fill="#ffffff" stroke="#245c32" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+
+    
+    <path d="M 45 104 C 66 112, 82 102, 93 94" fill="none" stroke="#245c32" stroke-width="8.5" stroke-linecap="round" />
+
+    
+    <ellipse cx="97" cy="192" rx="59" ry="11" fill="#ffffff" stroke="#245c32" stroke-width="10" />
+
+    
+    <polyline points="76,133 52,147 76,161" fill="none" stroke="#245c32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+    <line x1="106" y1="124" x2="88" y2="170" stroke="#825634" stroke-width="10" stroke-linecap="round" />
+
+    <polyline points="118,133 142,147 118,161" fill="none" stroke="#245c32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
