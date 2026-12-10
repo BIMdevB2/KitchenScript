@@ -34,7 +34,7 @@ function FilterBar({ selectedCategory, onSelectCategory, onServerError }) {
     }, [categories, loading, error]);
 
     if (loading) {
-        return <p>Chargement des catégories…</p>;
+        return <p>Categories are charging ...</p>;
     }
     if (error) {
         if (error?.status >= 500) return null;

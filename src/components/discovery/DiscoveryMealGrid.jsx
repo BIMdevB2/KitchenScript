@@ -21,23 +21,23 @@ function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal, onS
     return <p>Erreur : {typeof error === "string" ? error : error.message}</p>;
   }
 
-  if (meals.length === 0) {
-    return <p>Aucune recette trouvée.</p>;
-  }
+    if (meals.length === 0) {
+        return <p>No recipes found</p>;
+    }
 
-  return (
-    <section>
-      <div className={styles.grid}>
-        {meals.map((meal) => (
-          <RecipeCard
-            key={meal.id}
-            meal={meal}
-            onSelectMeal={onSelectMeal}
-          />
-        ))}
-      </div>
-    </section>
-  );
+    return (
+        <section>
+            <div className={styles.grid}>
+                {meals.map((meal) => (
+                    <RecipeCard
+                        key={meal.id}
+                        meal={meal}
+                        onSelectMeal={onSelectMeal}
+                    />
+                ))}
+            </div>
+        </section>
+    );
 }
 
 export default DiscoveryMealGrid;
