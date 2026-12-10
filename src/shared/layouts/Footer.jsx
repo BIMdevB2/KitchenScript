@@ -11,9 +11,9 @@ function Footer() {
                         <p>Good food. A little curiosity. Your next favorite.</p>
                     </div>
                     <nav className="site-footer__links" aria-label="Footer navigation">
-                        <Link to="/#about">About</Link>
-                        <Link to="/#contact">Contact</Link>
-                        <a href="#privacy">Privacy</a>
+                        <Link to="/about">About</Link>
+                        <Link to="/contact">Contact</Link>
+                        <Link to="/privacy">Privacy</Link>
                     </nav>
                 </div>
                 <div className="site-footer__bottom">
