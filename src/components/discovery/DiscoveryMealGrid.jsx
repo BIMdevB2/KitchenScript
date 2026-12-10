@@ -6,7 +6,7 @@ function DiscoveryMealGrid({ selectedCategory = "", limit = 6, onSelectMeal }) {
     const { meals, loading, error } = useDiscoveryMeals(selectedCategory, limit);
 
     if (loading) {
-        return <p>Recipes are being prepared</p>;
+        return <p>Recipes are being prepared . . .</p>;
     }
 
     if (error) {
