@@ -8,6 +8,11 @@ Explore recipes structured like code, manage ingredients like dependencies, and 
 
 The frontend is currently under development. The backend and database have not been integrated yet, and some features may be incomplete.
 
+## Project resources
+
+- [Project presentation](https://gamma.app/docs/KitchenScript-Soutenance-Projet-ReactJS-q3wvom78eb1zqrr)
+- [Figma design](https://www.figma.com/design/ju48NL47b2OdmI3l4lJmzr/KitchenScript?node-id=0-1&t=v0vfJsdDxF8sxAPh-1)
+
 ## Features
 
 The following features are planned or under development:
