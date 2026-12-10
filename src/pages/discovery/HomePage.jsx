@@ -53,9 +53,6 @@ function HomePage() {
 
           <DiscoveryMealGrid selectedCategory={selectedCategory} limit={6} />
         </section>
-
-        <AboutSection />
-        <ContactSection />
       </div>
     </section>
   );
