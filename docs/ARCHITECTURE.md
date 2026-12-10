@@ -2,14 +2,11 @@
 
 ## Overview
 
-KitchenScript is a React frontend application for discovering, searching, creating, and preparing recipes.
+KitchenScript is a React frontend application for discovering, searching, and viewing recipes, with demo sign-up, login, favorites, and profile features.
 
-The application is organized by **layer**: pages, components, hooks, and API modules are grouped in their own top-level folders.
-Within each layer, domain subfolders keep related code easy to find. Truly cross-cutting elements are placed in `shared/`.
+The application is organized by layer: pages, components, hooks, and API modules live in separate folders. Components, pages, and hooks use domain subfolders where applicable; API modules are currently flat files in `src/api/`.
 
-The backend and database are not available yet.
-API modules are the boundary between the frontend and its data sources. They can use mock data while the backend is unavailable and be connected to the REST API when it is ready.
-This document describes the frontend structure and the integration boundary for that future backend; the REST API, services, and database are not part of the current application.
+There is no KitchenScript backend or database. Recipe and category data is fetched from TheMealDB, profile data from JSONPlaceholder, and demo account and user recipe-ID state are stored in the browser. These external services and browser storage are not a KitchenScript backend.
 
 ## High-level architecture
 
@@ -25,18 +22,21 @@ Domain hook
  ▼
 Domain API module
  │
- ├── src/mocks/        # Today
- └── REST API backend  # Later
+ ├── external recipe APIs
+ ├── JSONPlaceholder   # Demo profile data
+ └── localStorage     # Demo accounts and recipe IDs
 ```
 
-A page must not call mocks or the backend directly. It calls a hook, which calls the corresponding domain API module.
+Pages generally use hooks, which call API modules. Some components also read or write `localStorage` directly; this is existing behavior, not a strict architectural boundary.
 
 ## Project structure
 
 ```text
 kitchenscript/
 ├── public/
-│   └── images/
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── img_heroSection_bg.jpg
 │
 ├── src/
 │   ├── app/
@@ -44,94 +44,41 @@ kitchenscript/
 │   │   ├── router.jsx
 │   │   └── providers.jsx
 │   │
-│   ├── context/
-│   │
+│   ├── api/                 # Flat API modules and error helpers
+│   ├── assets/              # Images and domain CSS modules
+│   ├── components/          # Domain UI components
+│   ├── context/             # Empty placeholder
+│   ├── hooks/               # Domain hooks
 │   ├── layouts/
 │   │   ├── AuthLayout.jsx
 │   │   ├── AppLayout.jsx
 │   │   └── AdminLayout.jsx
-│   │
-│   ├── components/
-│   │   ├── auth/
-│   │   ├── discovery/
-│   │   ├── recipes/
-│   │   ├── search/
-│   │   ├── cooking/
-│   │   ├── favorites/
-│   │   ├── categories/
-│   │   ├── profile/
-│   │   └── admin/
-│   │
-│   ├── api/
-│   │   ├── auth/
-│   │   ├── discovery/
-│   │   ├── recipes/
-│   │   ├── search/
-│   │   ├── cooking/
-│   │   ├── favorites/
-│   │   ├── categories/
-│   │   ├── profile/
-│   │   └── admin/
-│   │
-│   ├── pages/
-│   │   ├── auth/
-│   │   ├── discovery/
-│   │   ├── recipes/
-│   │   ├── search/
-│   │   ├── cooking/
-│   │   ├── favorites/
-│   │   ├── categories/
-│   │   ├── profile/
-│   │   ├── admin/
-│   │   └── error/
-│   │
-│   ├── hooks/
-│   │   ├── auth/
-│   │   ├── discovery/
-│   │   ├── recipes/
-│   │   ├── search/
-│   │   ├── cooking/
-│   │   ├── favorites/
-│   │   ├── categories/
-│   │   ├── profile/
-│   │   └── admin/
-│   │
-│   ├── shared/
-│   │   ├── ui/
-│   │   ├── api/
-│   │   ├── hooks/
-│   │   └── styles/
-│   │
-│   ├── mocks/
-│   │   ├── users.js
-│   │   ├── recipes.js
-│   │   ├── ingredients.js
-│   │   ├── categories.js
-│   │   └── favorites.js
-│   │
-│   ├── assets/
+│   ├── mocks/               # Demo users, favorites, and principles
+│   ├── pages/               # Route screens and error pages
+│   ├── shared/              # Shared layouts, hooks, and UI
 │   ├── App.css
 │   ├── index.css
 │   └── main.jsx
 │
 ├── tests/
 │   ├── setup.js
-│   ├── e2e/             # Reserved for end-to-end tests
-│   └── unit/
-│       └── app/
-│           └── App.test.jsx
+│   └── unit/                # app, discovery, profile, recipes, search
 │
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
 ├── .env.example
-├── .gitignore
 ├── eslint.config.js
 ├── index.html
 ├── package.json
 ├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── docs/ARCHITECTURE.md
 └── vite.config.js
 ```
+
+The tree is abbreviated: domain folders contain the current implementation, and placeholder folders may contain only `.gitkeep`.
 
 ## Tests
 
@@ -139,10 +86,9 @@ Unit and component tests use Vitest, jsdom, and React Testing Library. Place the
 organized by domain or application area. The shared `tests/setup.js` file loads the Testing Library matchers
 and is configured in `vite.config.js`.
 
-The `tests/e2e/` directory is reserved for end-to-end tests; an end-to-end test runner is not configured yet.
+There is currently no `tests/e2e/` directory or end-to-end test runner.
 
-The GitHub Actions workflow at `.github/workflows/ci.yml` runs the lint, test, and production build checks for pushes
-to `main` and pull requests targeting `main`.
+The GitHub Actions workflow at `.github/workflows/ci.yml` runs lint, tests, and a production build on pushes and pull requests targeting `main`. CI uses Node.js 22.
 
 ## Application layer
 
@@ -153,59 +99,55 @@ The `src/app/` folder contains the global application assembly.
 | `main.jsx`      | Vite entry point and React mounting             |
 | `App.jsx`       | Composes providers and the router               |
 | `router.jsx`    | Declares application routes                     |
-| `providers.jsx` | Global providers: theme, session, queries, etc. |
+| `providers.jsx` | Provider composition (currently empty)       |
 | `src/layouts/`  | Public, authenticated, and admin layouts        |
 
 ### Routes
 
-| Route                       | Page                    | Access          |
-| --------------------------- | ----------------------- | --------------- |
-| `/`                       | `HomePage`            | Public          |
-| `/register`               | `RegisterPage`        | Public          |
-| `/login`                  | `LoginPage`           | Public          |
-| `/recipes`                | `RecipeListPage`      | Public          |
-| `/recipes/:recipeId`      | `RecipeDetailPage`    | Public          |
-| `/recipes/new`            | `RecipeCreatePage`    | Authenticated   |
-| `/recipes/:recipeId/edit` | `RecipeEditPage`      | Author or admin |
-| `/my-recipes`             | `MyRecipesPage`       | Authenticated   |
-| `/search`                 | `SearchPage`          | Public          |
-| `/recipes/:recipeId/cook` | `CookingPage`         | Public          |
-| `/favorites`              | `FavoritesPage`       | Authenticated   |
-| `/categories`             | `CategoriesPage`      | Public          |
-| `/profile`                | `ProfilePage`         | Authenticated   |
-| `/admin`                  | `AdminDashboardPage`  | Admin           |
-| `/admin/users`            | `AdminUsersPage`      | Admin           |
-| `/admin/recipes`          | `AdminRecipesPage`    | Admin           |
-| `/admin/categories`       | `AdminCategoriesPage` | Admin           |
+| Route         | Page                 | Current behavior                                                |
+| ------------- | -------------------- | --------------------------------------------------------------- |
+| `/`           | `HomePage`           | Discovery page                                                  |
+| `/signup`     | `SignupPage`         | Demo registration; account stored in `localStorage`             |
+| `/login`      | `LoginPage`          | Demo login using local mock/browser-stored accounts              |
+| `/recipes`    | `RecipesPage`        | Recipe search/list                                              |
+| `/recipes/:recipeId` | `RecipeDetailPage` | Recipe detail fetched from TheMealDB                    |
+| `/search`     | `SearchPage`         | Recipe search                                                   |
+| `/categories` | `CategoriesPage`     | Categories                                                      |
+| `/favorites`  | `FavoritesPage`      | Favorite IDs stored in `localStorage`; recipe details fetched externally |
+| `/profile`    | `ProfilePage`        | Uses `:id` route parameter for demo profile lookup              |
+| `/admin`      | `AdminPage`          | Placeholder; checks whether a current user exists               |
+| `*`           | `NotFoundPage`       | Not-found page                                                  |
 
-Routes are declared in `app/router.jsx`. Protected routes use `AuthGuard` or `AdminRoute` to verify the user’s session and role.
+Routes are declared in `src/app/router.jsx`. No route-level `AuthGuard` or `AdminRoute` is configured. `CookingPage` exists but is not registered as a route.
 
 ## Domain areas
 
-Domain areas are represented consistently across `components/`, `pages/`, `hooks/`, and `api/`. A domain folder contains only files for that layer.
+Domain folders are used in `components/`, `pages/`, and `hooks/`. API modules are currently flat in `src/api/`; some domain folders in other layers are placeholders.
 
 | Domain         | Responsibility                                         |
 | -------------- | ------------------------------------------------------ |
-| `auth`       | Registration, login, logout, session, and route guards |
-| `discovery`  | Home page, featured recipes, and suggestions           |
-| `recipes`    | Recipe list, detail, creation, editing, and management |
-| `search`     | Search by title, ingredients, categories, and filters  |
-| `cooking`    | Cooking mode, steps, timers, and portion adjustment    |
-| `favorites`  | Adding, removing, and viewing favorites                |
-| `categories` | Browsing categories and administrative management      |
-| `profile`    | User profile and dietary preferences                   |
-| `admin`      | Dashboard, moderation, users, and categories           |
+| `auth`       | Demo registration, login, logout, and current user         |
+| `discovery`  | Home page, recipe cards, category filters, contact form    |
+| `recipes`    | Recipe list and detail                                      |
+| `search`     | Search and category filters                                 |
+| `cooking`    | Cooking page placeholder; not routed                        |
+| `favorites`  | Favorite and cooked recipe IDs and their display            |
+| `categories` | Category page                                                |
+| `profile`    | Demo user profile and favorite/cooked recipes              |
+| `admin`      | Admin page placeholder                                      |
+
+Recipe creation/editing, moderation, category administration, and dietary preference management are not implemented.
 
 ### Domain folders
 
-Create a domain subfolder only in the layers it needs:
+For new code, create a domain subfolder only in the layers it needs. The API layer has not yet been reorganized this way:
 
 ```text
 src/
 ├── pages/<domain>/      # Screens associated with routes
 ├── components/<domain>/ # Domain-specific UI components
 ├── hooks/<domain>/      # State, loading, and action logic
-└── api/<domain>/        # Data access for the domain
+└── api/                 # Current API modules are flat files
 ```
 
 ## Shared layer
@@ -214,63 +156,61 @@ The `src/shared/` folder contains only truly reusable code.
 
 | Folder      | Content                                                                               |
 | ----------- | ------------------------------------------------------------------------------------- |
-| `ui/`     | `Button`, `Input`, `Select`, `Modal`, `Badge`, `Skeleton`, `EmptyState` |
-| `api/`    | HTTP client and base configuration                                                    |
-| `hooks/`  | Generic hooks: debounce, localStorage, media queries                                  |
-| `styles/` | Design tokens and global styles                                                       |
+| `ui/`     | Shared `ErrorAlert` component and styles; directory otherwise mostly placeholder |
+| `api/`    | Placeholder; the current API modules are in `src/api/` |
+| `hooks/`  | `useFetch` and `useLocalStorage` |
+| `styles/` | Placeholder; global styles currently live in `src/index.css` and `src/App.css` |
 
 `shared/` must not depend on domain-specific code or the application layer.
 
 ## Mock data
 
-While the backend is unavailable, data comes from `src/mocks/`.
+`src/mocks/` contains demo/local data, but it is not the source for recipe and category API calls.
 
 | File               | Mocked data                                    |
 | ------------------ | ---------------------------------------------- |
-| `users.js`       | Accounts, roles, statuses, and profiles        |
-| `recipes.js`     | Recipes, statuses, times, servings, and images |
-| `ingredients.js` | Ingredients, quantities, units, and positions  |
-| `categories.js`  | Categories and slugs                           |
-| `favorites.js`   | Favorites linked to a user and a recipe        |
+| `users.js`       | Demo account used by authentication             |
+| `principles.js`  | Content displayed in the discovery page         |
+| `favorites.js`   | Legacy demo favorite/cooked IDs                  |
 
-Only `api/` files are allowed to import mocks.
+There are no `recipes.js`, `ingredients.js`, or `categories.js` mock files in `src/mocks/`. Favorites and cooked IDs are stored in `localStorage`; the mock IDs are filtered as legacy entries.
 
-When the backend becomes available, each domain API module that uses mocks will be connected to the REST API through the shared HTTP client. Hooks and pages should remain independent of the data source as long as the mock and REST implementations honor the same data contracts. Authentication and shared error handling may also need to be connected to the backend.
+Current data sources include TheMealDB for recipes and categories, JSONPlaceholder for profile lookup, and `localStorage` plus `src/mocks/users.js` for demo authentication. `src/api/` also contains empty `adminApi.js`, `categoriesApi.js`, and `cookinApi.js` placeholders. A future KitchenScript backend would require replacing these demo/external sources and establishing stable application-owned data contracts.
 
 ### Data contracts
 
-API modules return plain JavaScript objects that follow the domain model.
+The current API modules normalize external responses into frontend-specific objects; there is no shared, backend-owned domain model yet.
 
-| Entity             | Fields                                                                                                                                                           |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `User`           | `id`, `username`, `email`, `role`, `status`, `createdAt`                                                                                             |
-| `Recipe`         | `id`, `authorId`, `title`, `description`, `prepTimeMinutes`, `cookTimeMinutes`, `servings`, `imageUrl`, `status`, `createdAt`, `updatedAt` |
-| `Ingredient`     | `id`, `name`                                                                                                                                                 |
-| `IngredientLine` | `id`, `recipeId`, `ingredientId`, `quantity`, `unit`, `position`                                                                                     |
-| `Step`           | `id`, `recipeId`, `position`, `instruction`                                                                                                              |
-| `Category`       | `id`, `name`, `slug`                                                                                                                                       |
-| `Favorite`       | `id`, `userId`, `recipeId`, `addedAt`                                                                                                                    |
+| Data             | Current shape / source                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| Recipe card      | `id`, `title` or `name`, `image`, `category`, and summary/instructions; TheMealDB       |
+| Recipe detail    | Recipe card fields plus `area`, `instructions`, and ingredient name/quantity pairs      |
+| Category         | Category names or `{ id, name }`, depending on the API module; TheMealDB                |
+| Profile          | JSONPlaceholder user object                                                            |
+| Demo user        | `id`, `fullName`, `email`, `favoriteCuisine`, `password`; local mock/browser storage     |
+| Favorites/cooked | Arrays of recipe IDs in `localStorage`                                                  |
+
+These shapes differ between API modules and should not be treated as a stable public contract.
 
 ### Error handling
 
-The shared HTTP client normalizes API errors before they reach hooks and pages.
+`src/api/errorsApi.js` provides error creation/status constants. API modules wrapping `fetch` convert network failures and non-OK responses to these errors; a shared HTTP client is not currently implemented.
 
-| HTTP status                   | Frontend behavior                                 |
-| ----------------------------- | ------------------------------------------------- |
-| `400 Bad Request`           | Display a validation or request error             |
-| `401 Unauthorized`          | Redirect the user to `/login`                   |
-| `403 Forbidden`             | Display an access-denied message                  |
-| `404 Not Found`             | Display a “not found” state                     |
-| `422 Unprocessable Content` | Display field-level validation errors             |
-| `500 Internal Server Error` | Display a generic error message and allow a retry |
+| Status / case        | Current handling                                              |
+| -------------------- | ------------------------------------------------------------- |
+| `400`                | Used for demo signup validation errors                        |
+| `401`                | Used for demo login errors; no general redirect policy        |
+| `403`                | Admin page shows a forbidden page when no user is stored      |
+| `404`                | Recipe/profile pages may show a not-found page                |
+| Network / `5xx`      | API wrappers create server errors; pages may show error UI     |
+| `422`                | No general field-validation integration is implemented        |
 
 ### Rules
 
-- Pages display loading, error, empty, and success states.
-- Hooks expose `isLoading`, `error`, and action-specific states.
-- The HTTP client transforms HTTP errors into a normalized error object.
-- Field errors returned by the API are displayed next to the relevant form fields.
-- Do not expose technical error details to end users.
+- Pages and hooks handle loading and errors where implemented; state property names vary by hook.
+- API wrappers use `createApiError` to normalize some failures.
+- Field-level errors from an application backend are not currently supported.
+- Error and empty-state handling is not yet uniform across the application.
 
 ## Data flow
 
@@ -279,27 +219,25 @@ The shared HTTP client normalizes API errors before they reach hooks and pages.
 ```text
 RecipeDetailPage
   → useRecipe(recipeId)
-    → api/recipes/
-      → mocks/recipes.js
+    → src/api/recipesApi.js
+      → TheMealDB
 ```
 
-The page displays a loading state while the recipe is being fetched, then displays a published recipe or an unavailable error if it does not exist or is not public.
+The page displays loading, error, not-found, or recipe content based on the external API response. There is no publication/moderation status.
 
-### Create a recipe
+### Demo login
 
 ```text
-RecipeCreatePage
-  → RecipeForm
-    → useRecipeForm
-      → api/recipes/
-        → mocks/recipes.js
+LoginPage
+  → src/api/authApi.js
+    → src/mocks/users.js / localStorage
 ```
 
-The form first performs client-side validation for immediate feedback. Then, the hook calls the API to create the recipe.
-The API returns the created recipe and its status. When the backend is available, the frontend must handle the following errors.
+Authentication is demo-only: account records, including passwords, are stored in browser `localStorage`. Do not use this mechanism for production authentication.
 
-### Error handling
+### Future backend error handling
 
+When a KitchenScript backend is introduced, the frontend will need a consistent policy for cases such as:
 - `401 Unauthorized`: redirect the user to `/login`.
 - `403 Forbidden`: display an access-denied message.
 - `422 Unprocessable Content`: display field-level validation errors.
@@ -308,7 +246,7 @@ The API returns the created recipe and its status. When the backend is available
 
 ## Domain rules
 
-The following rules must be respected in forms and frontend validation.
+The following are proposed future application/backend rules, not guarantees of the current frontend:
 
 - A user’s email address and username are unique. Passwords are stored as hashes on the backend; the frontend must not be responsible for password hashing or enforcing uniqueness.
 - A recipe belongs to its author and contains one or more ingredient lines and steps.
@@ -326,18 +264,18 @@ The following rules must be respected in forms and frontend validation.
 | Layer                    | Can import                                    | Must not import                                    |
 | ------------------------ | --------------------------------------------- | -------------------------------------------------- |
 | `shared/`              | Its own files and npm dependencies            | Domain folders, `app/`                           |
-| `api/<domain>/`        | Its domain data and `shared/api/`           | Pages, components, hooks                           |
-| `hooks/<domain>/`      | Its domain API and `shared/`                | Pages and components                               |
-| `components/<domain>/` | Its domain components and `shared/ui/`      | API modules                                        |
-| `pages/<domain>/`      | Its domain components/hooks and `shared/`   | API modules and mocks                              |
-| `app/`                 | Pages, layouts, `context/`, and `shared/` | Domain components, hooks, and API modules directly |
+| `api/`                 | External services, `shared/`, and data adapters | Pages and UI components                          |
+| `hooks/<domain>/`      | API modules and `shared/`                     | Pages and components                               |
+| `components/<domain>/` | Domain components and `shared/ui/`             | API modules (preferred convention)                 |
+| `pages/<domain>/`      | Domain components/hooks and `shared/`          | API modules and data sources directly (preferred)  |
+| `app/`                 | Pages, layouts, and shared application code     | Data access directly (preferred convention)        |
 
 ### Rules
 
-- A page assembles components; it does not contain all business logic.
-- A component must not call an `api/` file directly.
-- A hook calls an `api/` file.
-- An `api/` file calls mocks or, later, the HTTP client.
+- Prefer keeping pages focused on composing components and hooks.
+- Prefer calling API modules from hooks rather than UI components.
+- API modules own external requests and data normalization.
+- These are target conventions; some current components access `localStorage` directly.
 - Keep imports within a domain where practical; move genuinely reusable behavior to `shared/`.
 - Generic components belong in `shared/ui/`.
 - Domain components remain in `components/<domain>/`.
